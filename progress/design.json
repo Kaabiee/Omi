@@ -1,0 +1,6019 @@
+{
+ "story": {
+  "worlds": [
+   {
+    "world": 1,
+    "title": "El Barrio Humilde",
+    "mission": "Omi sale de casa a buscar a su hermana Vale, que desaparecio sin dejar rastro."
+   },
+   {
+    "world": 2,
+    "title": "El Parque del Bosque",
+    "mission": "Sigue las huellas de Vale hasta el parque y encuentra una amiga que le ensena a volar mas alto."
+   },
+   {
+    "world": 3,
+    "title": "La Ciudad Lluviosa",
+    "mission": "Baja a las alcantarillas y descubre quien robo y quemo las cartas de la familia."
+   },
+   {
+    "world": 4,
+    "title": "La Montana Nevada",
+    "mission": "Cruza el hielo hacia el castillo, donde el Rey Rata tiene cautiva a Vale."
+   },
+   {
+    "world": 5,
+    "title": "El Castillo de Sombra",
+    "mission": "Entra al castillo, despierta a Vale y derrota al Rey Rata para volver a casa juntos."
+   }
+  ],
+  "scenes": {
+   "intro": [
+    {
+     "who": "narr",
+     "text": "En un barrio chiquito y humilde\nvivia un gato gris llamado Omi.\nGordito, suave, de buen corazon."
+    },
+    {
+     "who": "narr",
+     "text": "Su hermana Vale se fue un dia.\nNo dejo nota. No se despidio.\nSolo silencio en la casa."
+    },
+    {
+     "who": "omi",
+     "text": "Vale no se iria sin decir nada.\nAlgo le paso. Lo se."
+    },
+    {
+     "who": "omi",
+     "text": "No tengo mucho.\nSolo mis patitas y mis ganas.\nPero voy a encontrarte, hermana."
+    },
+    {
+     "who": "narr",
+     "text": "Asi, con el estomago vacio\ny el corazon lleno,\nOmi salio a buscarla."
+    }
+   ],
+   "meetNikky": [
+    {
+     "who": "narr",
+     "text": "En el parque, entre los arboles,\nuna perrita blanca y naranja\nestaba enredada en una soga."
+    },
+    {
+     "who": "nikky",
+     "text": "Hola! Soy Nikky.\nUnos ratones me ataron aqui.\nMe ayudas, gatito?"
+    },
+    {
+     "who": "omi",
+     "text": "Claro. Nadie debe quedar atado.\nListo, ya estas libre."
+    },
+    {
+     "who": "nikky",
+     "text": "Gracias! Buscas a alguien?\nYo vi una gata gris claro\npor el camino del bosque."
+    },
+    {
+     "who": "nikky",
+     "text": "Voy contigo. Y mira esto:\nyo salto alto, muy alto.\nDame la pata y saltas doble!"
+    },
+    {
+     "who": "omi",
+     "text": "Doble salto! Vamos, Nikky.\nJuntos llegamos mas lejos."
+    }
+   ],
+   "world3reveal": [
+    {
+     "who": "narr",
+     "text": "Bajo la ciudad, en la lluvia,\nlas alcantarillas guardaban\nun secreto frio y oscuro."
+    },
+    {
+     "who": "omi",
+     "text": "Estas son... nuestras cartas.\nLas de mama, las de Vale.\nQuemadas. Robadas. Todas."
+    },
+    {
+     "who": "nikky",
+     "text": "Mira las huellas, Omi.\nSon patitas de raton.\nMuchos. Muchisimos."
+    },
+    {
+     "who": "omi",
+     "text": "Entonces Vale nunca nos dejo.\nAlguien rompio nuestras cartas\npara que pensaramos lo peor."
+    },
+    {
+     "who": "ratking",
+     "text": "Jeje. Listo, no?\nYo guardo a tu hermana ahora.\nSi la quieres, ven por ella."
+    },
+    {
+     "who": "omi",
+     "text": "Rey Rata...\nDevuelveme a mi familia!"
+    }
+   ],
+   "bossEscobon": [
+    {
+     "who": "escobon",
+     "text": "Brum, brum! Soy el Escobon!\nEl Rey Rata barre la basura.\nY tu, gatito, eres basura!"
+    },
+    {
+     "who": "omi",
+     "text": "No soy basura.\nSoy un hermano buscando a su hermana."
+    },
+    {
+     "who": "escobon",
+     "text": "Nadie pasa de mis cerdas!\nA barrer, a barrer!"
+    },
+    {
+     "who": "omi",
+     "text": "Entonces saltare sobre ti.\nPerdon, escoba. Tengo prisa."
+    }
+   ],
+   "bossBuho": [
+    {
+     "who": "buho",
+     "text": "Uhh... quien despierta al Buho?\nEste bosque es mio de noche."
+    },
+    {
+     "who": "nikky",
+     "text": "Solo pasamos, senor Buho.\nBuscamos a la hermana de Omi."
+    },
+    {
+     "who": "buho",
+     "text": "El Rey Rata me pago en semillas\npara cerrar este camino.\nNo pasaran!"
+    },
+    {
+     "who": "omi",
+     "text": "Las semillas se acaban.\nLa familia, no.\nNikky, salto doble. Ahora!"
+    }
+   ],
+   "bossRatkingEscape": [
+    {
+     "who": "ratking",
+     "text": "Vaya, vaya. El gatito gordo\nllego mas lejos de lo que crei."
+    },
+    {
+     "who": "omi",
+     "text": "Donde esta Vale?\nDimelo, ladron de cartas!"
+    },
+    {
+     "who": "ratking",
+     "text": "En mi castillo, dormidita.\nLa cuido bien... a mi manera.\nPero tu no llegaras alli."
+    },
+    {
+     "who": "nikky",
+     "text": "Omi, se escapa!\nSe va por el tunel!"
+    },
+    {
+     "who": "ratking",
+     "text": "Hasta la montana, gatito!\nSi sobrevives al hielo... jeje.\nAdios!"
+    },
+    {
+     "who": "omi",
+     "text": "Corre, Nikky.\nEsto aun no termina."
+    }
+   ],
+   "bossCopo": [
+    {
+     "who": "copo",
+     "text": "Brr... gato calientito.\nYo soy Copo, guardian del hielo."
+    },
+    {
+     "who": "omi",
+     "text": "Solo quiero cruzar la montana.\nMi hermana esta del otro lado."
+    },
+    {
+     "who": "copo",
+     "text": "El Rey Rata me dijo:\ncongela a todo el que suba.\nLo siento... ordenes son ordenes."
+    },
+    {
+     "who": "nikky",
+     "text": "Hasta el frio tiene corazon.\nDanos paso, Copo!"
+    },
+    {
+     "who": "copo",
+     "text": "Si me ganas... pasan.\nY quiza... yo tambien sea libre.\nVengan, gatitos valientes!"
+    }
+   ],
+   "arriveCastle": [
+    {
+     "who": "narr",
+     "text": "Tras la nieve y la sombra,\nse alzo un castillo enorme.\nFrio, oscuro, lleno de ratas."
+    },
+    {
+     "who": "omi",
+     "text": "Aqui esta. Lo siento.\nVale esta dentro de esos muros."
+    },
+    {
+     "who": "nikky",
+     "text": "Da miedo, no voy a mentir.\nPero llegamos hasta aqui juntos."
+    },
+    {
+     "who": "omi",
+     "text": "Mama siempre decia:\nel valiente tambien tiembla.\nSolo que da un paso mas."
+    },
+    {
+     "who": "omi",
+     "text": "Vamos por ella, Nikky.\nVamos a casa, los tres."
+    }
+   ],
+   "valeFight": [
+    {
+     "who": "narr",
+     "text": "En lo alto del castillo,\nVale flotaba con ojos vacios,\nbajo el hechizo del Rey Rata."
+    },
+    {
+     "who": "omi",
+     "text": "Vale! Soy yo, tu hermano!\nSoy Omi! Despierta, por favor!"
+    },
+    {
+     "who": "vale",
+     "text": "...gato... intruso...\nel Rey ordena... protegerlo...\nyo... obedezco..."
+    },
+    {
+     "who": "omi",
+     "text": "Te tiene atrapada.\nNo quiero pelear contigo.\nPero voy a despertarte!"
+    },
+    {
+     "who": "nikky",
+     "text": "Recuerdale quien es, Omi.\nLlega a su corazon!"
+    },
+    {
+     "who": "omi",
+     "text": "Hermana, vuelve a mi.\nNunca te abandone.\nY tu nunca nos abandonaste!"
+    }
+   ],
+   "valeFreed": [
+    {
+     "who": "vale",
+     "text": "...Omi? Omi!\nViniste... de verdad viniste."
+    },
+    {
+     "who": "omi",
+     "text": "Siempre, hermana. Siempre.\nLas cartas eran mentira.\nNunca dudamos de ti."
+    },
+    {
+     "who": "vale",
+     "text": "El me robo, me encerro,\nquemo nuestras cartas\npara que me odiaran. Perdon."
+    },
+    {
+     "who": "omi",
+     "text": "Nada que perdonar.\nEstas aqui. Eso es todo."
+    },
+    {
+     "who": "vale",
+     "text": "Soy delgada pero rapida.\nDejame ayudarte ahora.\nVamos por el Rey Rata, juntos!"
+    },
+    {
+     "who": "nikky",
+     "text": "El equipo esta completo.\nGato, gata y perrita.\nQue tiemble ese rey!"
+    }
+   ],
+   "finalRatking": [
+    {
+     "who": "ratking",
+     "text": "Imposible! La desperto!\nMi marioneta favorita... libre!"
+    },
+    {
+     "who": "vale",
+     "text": "Nunca fui tuya, rata.\nFui prisionera. Eso se acabo."
+    },
+    {
+     "who": "ratking",
+     "text": "Yo lo tenia todo planeado!\nSin cartas, sin familia,\nsolo yo y mi reino de ratones!"
+    },
+    {
+     "who": "omi",
+     "text": "Una familia no se quema.\nSiempre encuentra el camino\nde regreso a casa."
+    },
+    {
+     "who": "ratking",
+     "text": "Pues moriran juntos entonces!\nA mi, ratones! Todos!"
+    },
+    {
+     "who": "omi",
+     "text": "Nikky, Vale...\nesta es por nuestra familia.\nVamos!"
+    }
+   ],
+   "ending": [
+    {
+     "who": "narr",
+     "text": "El Rey Rata cayo,\ny con el su reino de sombra.\nEl castillo se lleno de luz."
+    },
+    {
+     "who": "vale",
+     "text": "Volvemos a casa, hermano.\nA nuestro barrio chiquito.\nNunca crei volver a verlo."
+    },
+    {
+     "who": "nikky",
+     "text": "Puedo quedarme con ustedes?\nNo tengo familia... y ustedes\nse sienten como una."
+    },
+    {
+     "who": "omi",
+     "text": "Ya eres familia, Nikky.\nDesde que te desate aquel dia."
+    },
+    {
+     "who": "narr",
+     "text": "Y asi, el gato humilde,\nsu hermana y la perrita\nvolvieron juntos a casa."
+    },
+    {
+     "who": "narr",
+     "text": "Escribieron cartas nuevas.\nEsta vez, nadie pudo quemarlas.\nFin."
+    }
+   ]
+  }
+ },
+ "audio": {
+  "themes": {
+   "title": {
+    "bpm": 132,
+    "lead": [
+     "E5:0.5",
+     "G5:0.5",
+     "C6:1",
+     "G5:0.5",
+     "E5:0.5",
+     "C5:1",
+     "D5:0.5",
+     "E5:0.5",
+     "F5:1",
+     "E5:0.5",
+     "D5:0.5",
+     "C5:1",
+     "D5:0.5",
+     "E5:0.5",
+     "G5:1",
+     "-:0.5",
+     "C6:0.5",
+     "B5:0.5",
+     "A5:0.5",
+     "G5:1",
+     "E5:0.5",
+     "G5:0.5",
+     "C6:1",
+     "B5:0.5",
+     "A5:0.5",
+     "G5:1",
+     "E5:0.5",
+     "D5:0.5",
+     "C5:2"
+    ],
+    "bass": [
+     "C3:1",
+     "C3:0.5",
+     "G3:0.5",
+     "C3:1",
+     "E3:1",
+     "F3:1",
+     "F3:0.5",
+     "C3:0.5",
+     "G3:1",
+     "G3:1",
+     "C3:1",
+     "C3:0.5",
+     "G3:0.5",
+     "G3:1",
+     "G3:1"
+    ],
+    "arp": [
+     "C4:0.5",
+     "E4:0.5",
+     "G4:0.5",
+     "C5:0.5",
+     "F4:0.5",
+     "A4:0.5",
+     "C5:0.5",
+     "F5:0.5",
+     "G4:0.5",
+     "B4:0.5",
+     "D5:0.5",
+     "G5:0.5",
+     "C5:0.5",
+     "G4:0.5",
+     "E4:0.5",
+     "C4:0.5"
+    ]
+   },
+   "world1": {
+    "bpm": 120,
+    "lead": [
+     "G4:0.5",
+     "A4:0.5",
+     "C5:1",
+     "A4:0.5",
+     "G4:0.5",
+     "E4:1",
+     "G4:0.5",
+     "C5:0.5",
+     "D5:1",
+     "C5:0.5",
+     "A4:0.5",
+     "G4:1",
+     "F4:0.5",
+     "G4:0.5",
+     "A4:1",
+     "C5:1",
+     "D5:0.5",
+     "C5:0.5",
+     "A4:0.5",
+     "G4:0.5",
+     "E4:1",
+     "C4:0.5",
+     "E4:0.5",
+     "G4:1",
+     "A4:0.5",
+     "G4:0.5",
+     "E4:0.5",
+     "C4:0.5",
+     "C4:2"
+    ],
+    "bass": [
+     "C3:1",
+     "C3:1",
+     "F3:1",
+     "F3:1",
+     "G3:1",
+     "G3:1",
+     "C3:1",
+     "G3:1",
+     "C3:1",
+     "C3:1",
+     "F3:1",
+     "G3:1",
+     "C3:2"
+    ],
+    "arp": [
+     "C4:0.5",
+     "E4:0.5",
+     "G4:0.5",
+     "E4:0.5",
+     "F4:0.5",
+     "A4:0.5",
+     "C5:0.5",
+     "A4:0.5",
+     "G4:0.5",
+     "B4:0.5",
+     "D5:0.5",
+     "B4:0.5",
+     "C5:0.5",
+     "G4:0.5",
+     "E4:0.5",
+     "C4:0.5"
+    ]
+   },
+   "world2": {
+    "bpm": 138,
+    "lead": [
+     "D5:0.5",
+     "F#5:0.5",
+     "A5:1",
+     "F#5:0.5",
+     "D5:0.5",
+     "E5:1",
+     "A5:0.5",
+     "B5:0.5",
+     "A5:0.5",
+     "F#5:0.5",
+     "D5:1",
+     "E5:0.5",
+     "F#5:0.5",
+     "G5:1",
+     "F#5:0.5",
+     "E5:0.5",
+     "D5:1",
+     "A4:0.5",
+     "B4:0.5",
+     "D5:1",
+     "E5:0.5",
+     "F#5:0.5",
+     "A5:1",
+     "G5:0.5",
+     "F#5:0.5",
+     "E5:0.5",
+     "D5:0.5",
+     "D5:2"
+    ],
+    "bass": [
+     "D3:1",
+     "A3:1",
+     "D3:1",
+     "A3:1",
+     "G3:1",
+     "D3:1",
+     "A3:1",
+     "A3:1",
+     "D3:1",
+     "A3:1",
+     "G3:1",
+     "A3:1",
+     "D3:2"
+    ],
+    "arp": [
+     "D4:0.5",
+     "F#4:0.5",
+     "A4:0.5",
+     "D5:0.5",
+     "G4:0.5",
+     "B4:0.5",
+     "D5:0.5",
+     "G5:0.5",
+     "A4:0.5",
+     "C#5:0.5",
+     "E5:0.5",
+     "A5:0.5",
+     "D5:0.5",
+     "A4:0.5",
+     "F#4:0.5",
+     "D4:0.5"
+    ]
+   },
+   "world3": {
+    "bpm": 104,
+    "lead": [
+     "A4:1",
+     "C5:0.5",
+     "E5:0.5",
+     "D5:1",
+     "A4:0.5",
+     "B4:0.5",
+     "C5:1",
+     "-:0.5",
+     "E5:0.5",
+     "A4:1",
+     "G4:0.5",
+     "F4:0.5",
+     "E4:1",
+     "-:1",
+     "A4:0.5",
+     "B4:0.5",
+     "C5:1",
+     "B4:0.5",
+     "A4:0.5",
+     "G#4:1",
+     "E4:0.5",
+     "F4:0.5",
+     "E4:1",
+     "-:0.5",
+     "A4:0.5",
+     "C5:1",
+     "E5:0.5",
+     "D5:0.5",
+     "A4:2"
+    ],
+    "bass": [
+     "A2:1",
+     "A2:1",
+     "F2:1",
+     "F2:1",
+     "G2:1",
+     "G2:1",
+     "E2:1",
+     "E2:1",
+     "A2:1",
+     "A2:1",
+     "F2:1",
+     "G2:1",
+     "A2:2"
+    ],
+    "arp": [
+     "A3:0.5",
+     "C4:0.5",
+     "E4:0.5",
+     "C4:0.5",
+     "F3:0.5",
+     "A3:0.5",
+     "C4:0.5",
+     "A3:0.5",
+     "G3:0.5",
+     "B3:0.5",
+     "D4:0.5",
+     "B3:0.5",
+     "E3:0.5",
+     "G#3:0.5",
+     "B3:0.5",
+     "E4:0.5"
+    ]
+   },
+   "world4": {
+    "bpm": 112,
+    "lead": [
+     "C5:0.5",
+     "E5:0.5",
+     "G5:0.5",
+     "B5:0.5",
+     "C6:1",
+     "B5:0.5",
+     "G5:0.5",
+     "E5:1",
+     "D5:0.5",
+     "F5:0.5",
+     "A5:1",
+     "G5:0.5",
+     "E5:0.5",
+     "C5:1",
+     "-:0.5",
+     "G5:0.5",
+     "C6:1",
+     "A5:0.5",
+     "F5:0.5",
+     "D5:1",
+     "E5:0.5",
+     "G5:0.5",
+     "C6:1",
+     "B5:0.5",
+     "A5:0.5",
+     "G5:0.5",
+     "E5:0.5",
+     "C5:2"
+    ],
+    "bass": [
+     "C3:1",
+     "G3:1",
+     "A2:1",
+     "E3:1",
+     "F2:1",
+     "C3:1",
+     "G2:1",
+     "G3:1",
+     "C3:1",
+     "G3:1",
+     "F2:1",
+     "G2:1",
+     "C3:2"
+    ],
+    "arp": [
+     "C4:0.5",
+     "E4:0.5",
+     "G4:0.5",
+     "C5:0.5",
+     "A3:0.5",
+     "C4:0.5",
+     "E4:0.5",
+     "A4:0.5",
+     "F3:0.5",
+     "A3:0.5",
+     "C4:0.5",
+     "F4:0.5",
+     "G3:0.5",
+     "B3:0.5",
+     "D4:0.5",
+     "G4:0.5"
+    ]
+   },
+   "world5": {
+    "bpm": 146,
+    "lead": [
+     "C4:0.5",
+     "C4:0.5",
+     "C5:1",
+     "B4:0.5",
+     "C5:0.5",
+     "G4:1",
+     "A4:0.5",
+     "B4:0.5",
+     "C5:1",
+     "D5:0.5",
+     "Eb5:0.5",
+     "D5:1",
+     "C5:0.5",
+     "B4:0.5",
+     "C5:2",
+     "G5:0.5",
+     "F5:0.5",
+     "Eb5:0.5",
+     "D5:0.5",
+     "C5:1",
+     "G4:0.5",
+     "Ab4:0.5",
+     "B4:0.5",
+     "C5:1",
+     "Eb5:0.5",
+     "D5:0.5",
+     "C5:0.5",
+     "B4:0.5",
+     "C5:2"
+    ],
+    "bass": [
+     "C2:0.5",
+     "C2:0.5",
+     "C2:0.5",
+     "G2:0.5",
+     "C2:0.5",
+     "C2:0.5",
+     "Ab2:0.5",
+     "G2:0.5",
+     "F2:0.5",
+     "F2:0.5",
+     "F2:0.5",
+     "C3:0.5",
+     "G2:0.5",
+     "G2:0.5",
+     "Ab2:0.5",
+     "B2:0.5",
+     "C2:2"
+    ],
+    "arp": [
+     "C4:0.5",
+     "Eb4:0.5",
+     "G4:0.5",
+     "C5:0.5",
+     "Ab3:0.5",
+     "C4:0.5",
+     "Eb4:0.5",
+     "Ab4:0.5",
+     "F3:0.5",
+     "Ab3:0.5",
+     "C4:0.5",
+     "F4:0.5",
+     "G3:0.5",
+     "B3:0.5",
+     "D4:0.5",
+     "G4:0.5"
+    ]
+   },
+   "boss": {
+    "bpm": 158,
+    "lead": [
+     "E4:0.5",
+     "E4:0.5",
+     "E5:0.5",
+     "E4:0.5",
+     "D5:0.5",
+     "E4:0.5",
+     "C5:0.5",
+     "B4:0.5",
+     "Bb4:0.5",
+     "A4:1",
+     "E4:0.5",
+     "G4:0.5",
+     "Bb4:0.5",
+     "A4:0.5",
+     "G4:0.5",
+     "E4:1",
+     "F4:0.5",
+     "F4:0.5",
+     "F5:0.5",
+     "E5:0.5",
+     "Eb5:0.5",
+     "D5:0.5",
+     "C5:0.5",
+     "B4:0.5",
+     "Bb4:0.5",
+     "A4:1",
+     "A4:0.5",
+     "C5:0.5",
+     "E5:0.5",
+     "A5:1"
+    ],
+    "bass": [
+     "E2:0.5",
+     "E2:0.5",
+     "E2:0.5",
+     "E2:0.5",
+     "G2:0.5",
+     "G2:0.5",
+     "A2:0.5",
+     "Bb2:0.5",
+     "E2:0.5",
+     "E2:0.5",
+     "E2:0.5",
+     "E2:0.5",
+     "A2:0.5",
+     "A2:0.5",
+     "Bb2:0.5",
+     "B2:0.5"
+    ],
+    "arp": [
+     "E4:0.5",
+     "G4:0.5",
+     "Bb4:0.5",
+     "E5:0.5",
+     "A4:0.5",
+     "C5:0.5",
+     "E5:0.5",
+     "A5:0.5",
+     "E4:0.5",
+     "G4:0.5",
+     "Bb4:0.5",
+     "E5:0.5",
+     "Bb4:0.5",
+     "G4:0.5",
+     "E4:0.5",
+     "Bb3:0.5"
+    ]
+   },
+   "victory": {
+    "bpm": 140,
+    "lead": [
+     "C5:0.5",
+     "E5:0.5",
+     "G5:0.5",
+     "C6:1",
+     "G5:0.5",
+     "C6:1.5",
+     "-:0.5",
+     "A5:0.5",
+     "B5:0.5",
+     "C6:0.5",
+     "D6:0.5",
+     "C6:2"
+    ],
+    "bass": [
+     "C3:0.5",
+     "G3:0.5",
+     "C3:0.5",
+     "G3:0.5",
+     "F3:0.5",
+     "C3:0.5",
+     "G3:0.5",
+     "G3:0.5",
+     "C3:2"
+    ],
+    "arp": [
+     "C4:0.5",
+     "E4:0.5",
+     "G4:0.5",
+     "C5:0.5",
+     "E5:0.5",
+     "G5:0.5",
+     "C6:0.5",
+     "G5:0.5",
+     "C5:0.5",
+     "E5:0.5",
+     "G5:0.5",
+     "C6:1"
+    ]
+   },
+   "gameover": {
+    "bpm": 96,
+    "lead": [
+     "C5:0.5",
+     "B4:0.5",
+     "A4:0.5",
+     "G4:1",
+     "E4:0.5",
+     "C4:0.5",
+     "D4:0.5",
+     "C4:2"
+    ],
+    "bass": [
+     "C3:1",
+     "G2:1",
+     "A2:1",
+     "E2:1",
+     "F2:1",
+     "G2:1",
+     "C2:2"
+    ],
+    "arp": [
+     "C4:0.5",
+     "Eb4:0.5",
+     "G4:0.5",
+     "Eb4:0.5",
+     "Ab3:0.5",
+     "C4:0.5",
+     "G3:0.5",
+     "C3:1"
+    ]
+   }
+  },
+  "sfx": [
+   {
+    "name": "jump",
+    "steps": [
+     {
+      "freq": 330,
+      "dur": 0.04,
+      "type": "square",
+      "vol": 0.35,
+      "delay": 0
+     },
+     {
+      "freq": 494,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.35,
+      "delay": 0.04
+     },
+     {
+      "freq": 660,
+      "dur": 0.08,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.09
+     }
+    ]
+   },
+   {
+    "name": "doubleJump",
+    "steps": [
+     {
+      "freq": 523,
+      "dur": 0.04,
+      "type": "square",
+      "vol": 0.32,
+      "delay": 0
+     },
+     {
+      "freq": 698,
+      "dur": 0.04,
+      "type": "square",
+      "vol": 0.32,
+      "delay": 0.04
+     },
+     {
+      "freq": 880,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.08
+     },
+     {
+      "freq": 1047,
+      "dur": 0.08,
+      "type": "triangle",
+      "vol": 0.28,
+      "delay": 0.13
+     }
+    ]
+   },
+   {
+    "name": "coin",
+    "steps": [
+     {
+      "freq": 988,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0
+     },
+     {
+      "freq": 1319,
+      "dur": 0.12,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.06
+     }
+    ]
+   },
+   {
+    "name": "stomp",
+    "steps": [
+     {
+      "freq": 200,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.35,
+      "delay": 0
+     },
+     {
+      "freq": 120,
+      "dur": 0.08,
+      "type": "triangle",
+      "vol": 0.35,
+      "delay": 0.05
+     },
+     {
+      "freq": 80,
+      "dur": 0.06,
+      "type": "sawtooth",
+      "vol": 0.25,
+      "delay": 0.13
+     }
+    ]
+   },
+   {
+    "name": "hurt",
+    "steps": [
+     {
+      "freq": 392,
+      "dur": 0.08,
+      "type": "sawtooth",
+      "vol": 0.35,
+      "delay": 0
+     },
+     {
+      "freq": 294,
+      "dur": 0.1,
+      "type": "sawtooth",
+      "vol": 0.35,
+      "delay": 0.08
+     },
+     {
+      "freq": 196,
+      "dur": 0.16,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.18
+     }
+    ]
+   },
+   {
+    "name": "powerup",
+    "steps": [
+     {
+      "freq": 392,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0
+     },
+     {
+      "freq": 523,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.06
+     },
+     {
+      "freq": 659,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.12
+     },
+     {
+      "freq": 784,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.18
+     },
+     {
+      "freq": 1047,
+      "dur": 0.12,
+      "type": "triangle",
+      "vol": 0.3,
+      "delay": 0.24
+     }
+    ]
+   },
+   {
+    "name": "powerdown",
+    "steps": [
+     {
+      "freq": 784,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0
+     },
+     {
+      "freq": 587,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.06
+     },
+     {
+      "freq": 440,
+      "dur": 0.06,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.12
+     },
+     {
+      "freq": 294,
+      "dur": 0.14,
+      "type": "sawtooth",
+      "vol": 0.28,
+      "delay": 0.18
+     }
+    ]
+   },
+   {
+    "name": "breakBrick",
+    "steps": [
+     {
+      "freq": 300,
+      "dur": 0.03,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0
+     },
+     {
+      "freq": 220,
+      "dur": 0.04,
+      "type": "sawtooth",
+      "vol": 0.3,
+      "delay": 0.03
+     },
+     {
+      "freq": 150,
+      "dur": 0.05,
+      "type": "sawtooth",
+      "vol": 0.25,
+      "delay": 0.07
+     },
+     {
+      "freq": 90,
+      "dur": 0.06,
+      "type": "triangle",
+      "vol": 0.2,
+      "delay": 0.12
+     }
+    ]
+   },
+   {
+    "name": "spring",
+    "steps": [
+     {
+      "freq": 247,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.32,
+      "delay": 0
+     },
+     {
+      "freq": 392,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.32,
+      "delay": 0.05
+     },
+     {
+      "freq": 587,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.32,
+      "delay": 0.1
+     },
+     {
+      "freq": 880,
+      "dur": 0.1,
+      "type": "triangle",
+      "vol": 0.3,
+      "delay": 0.15
+     }
+    ]
+   },
+   {
+    "name": "kickShell",
+    "steps": [
+     {
+      "freq": 440,
+      "dur": 0.04,
+      "type": "square",
+      "vol": 0.32,
+      "delay": 0
+     },
+     {
+      "freq": 330,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.04
+     },
+     {
+      "freq": 220,
+      "dur": 0.07,
+      "type": "sawtooth",
+      "vol": 0.28,
+      "delay": 0.09
+     }
+    ]
+   },
+   {
+    "name": "throwYarn",
+    "steps": [
+     {
+      "freq": 660,
+      "dur": 0.04,
+      "type": "triangle",
+      "vol": 0.28,
+      "delay": 0
+     },
+     {
+      "freq": 880,
+      "dur": 0.05,
+      "type": "triangle",
+      "vol": 0.28,
+      "delay": 0.04
+     },
+     {
+      "freq": 1047,
+      "dur": 0.06,
+      "type": "sine",
+      "vol": 0.25,
+      "delay": 0.09
+     }
+    ]
+   },
+   {
+    "name": "starLoop",
+    "steps": [
+     {
+      "freq": 1047,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.25,
+      "delay": 0
+     },
+     {
+      "freq": 1319,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.25,
+      "delay": 0.05
+     },
+     {
+      "freq": 1568,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.25,
+      "delay": 0.1
+     },
+     {
+      "freq": 1319,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.25,
+      "delay": 0.15
+     }
+    ]
+   },
+   {
+    "name": "bossHit",
+    "steps": [
+     {
+      "freq": 392,
+      "dur": 0.04,
+      "type": "square",
+      "vol": 0.35,
+      "delay": 0
+     },
+     {
+      "freq": 233,
+      "dur": 0.06,
+      "type": "sawtooth",
+      "vol": 0.35,
+      "delay": 0.04
+     },
+     {
+      "freq": 147,
+      "dur": 0.1,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.1
+     }
+    ]
+   },
+   {
+    "name": "bossDown",
+    "steps": [
+     {
+      "freq": 523,
+      "dur": 0.08,
+      "type": "sawtooth",
+      "vol": 0.35,
+      "delay": 0
+     },
+     {
+      "freq": 392,
+      "dur": 0.1,
+      "type": "sawtooth",
+      "vol": 0.35,
+      "delay": 0.08
+     },
+     {
+      "freq": 262,
+      "dur": 0.12,
+      "type": "square",
+      "vol": 0.32,
+      "delay": 0.18
+     },
+     {
+      "freq": 175,
+      "dur": 0.14,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.3
+     },
+     {
+      "freq": 98,
+      "dur": 0.25,
+      "type": "triangle",
+      "vol": 0.28,
+      "delay": 0.44
+     }
+    ]
+   },
+   {
+    "name": "oneUp",
+    "steps": [
+     {
+      "freq": 523,
+      "dur": 0.08,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0
+     },
+     {
+      "freq": 659,
+      "dur": 0.08,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.08
+     },
+     {
+      "freq": 784,
+      "dur": 0.08,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.16
+     },
+     {
+      "freq": 1047,
+      "dur": 0.18,
+      "type": "triangle",
+      "vol": 0.3,
+      "delay": 0.24
+     }
+    ]
+   },
+   {
+    "name": "checkpoint",
+    "steps": [
+     {
+      "freq": 659,
+      "dur": 0.08,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0
+     },
+     {
+      "freq": 880,
+      "dur": 0.08,
+      "type": "square",
+      "vol": 0.3,
+      "delay": 0.08
+     },
+     {
+      "freq": 1175,
+      "dur": 0.16,
+      "type": "triangle",
+      "vol": 0.3,
+      "delay": 0.16
+     }
+    ]
+   },
+   {
+    "name": "menuMove",
+    "steps": [
+     {
+      "freq": 587,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.25,
+      "delay": 0
+     }
+    ]
+   },
+   {
+    "name": "menuSelect",
+    "steps": [
+     {
+      "freq": 784,
+      "dur": 0.05,
+      "type": "square",
+      "vol": 0.28,
+      "delay": 0
+     },
+     {
+      "freq": 1175,
+      "dur": 0.1,
+      "type": "square",
+      "vol": 0.28,
+      "delay": 0.05
+     }
+    ]
+   },
+   {
+    "name": "pause",
+    "steps": [
+     {
+      "freq": 440,
+      "dur": 0.06,
+      "type": "triangle",
+      "vol": 0.25,
+      "delay": 0
+     },
+     {
+      "freq": 330,
+      "dur": 0.08,
+      "type": "triangle",
+      "vol": 0.25,
+      "delay": 0.06
+     }
+    ]
+   }
+  ]
+ },
+ "art": {
+  "sprites": [
+   {
+    "name": "fly",
+    "palette": {
+     "k": "#3a3a3a",
+     "b": "#5aa9e6",
+     "B": "#3d7fc4",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "o": "#ff8c2b",
+     "p": "#cfe8ff"
+    },
+    "grid": [
+     ".w........w.",
+     "..w......w..",
+     "..bw....wb..",
+     ".bBbwwwwbBb.",
+     "wBBBkbbkBBBw",
+     "wBBBeBBeBBBw",
+     "wBBBBBBBBBBw",
+     ".BBBoooooBB.",
+     "..BBBBBBBB..",
+     "...wwwwww..."
+    ]
+   },
+   {
+    "name": "shooter",
+    "palette": {
+     "g": "#7a9c3a",
+     "G": "#5d7a28",
+     "p": "#d94f8c",
+     "P": "#a83368",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "s": "#3a3a3a",
+     "d": "#2a2a2a"
+    },
+    "grid": [
+     "..PPpppppPP...",
+     ".PppwwwwwppP..",
+     "Pppwseeeswpp..",
+     "ppwsewwwesppP.",
+     "ppweweeewewpp.",
+     "Ppweeeeeeewpp.",
+     "PpwweeeeewwpP.",
+     ".PppwwwwwppP..",
+     "..PPpppppPP...",
+     "....gGGGGg....",
+     "...gGGGGGGg...",
+     "...gGgggGGg...",
+     "..GGg....gGG..",
+     "..GG......GG.."
+    ]
+   },
+   {
+    "name": "shell_walk",
+    "palette": {
+     "g": "#4caf50",
+     "G": "#2e7d32",
+     "y": "#c8e6a0",
+     "Y": "#9ccc65",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "k": "#6d4c1f",
+     "b": "#3a3a3a"
+    },
+    "grid": [
+     "....GGGGGG....",
+     ".GGGyyyyyyGG..",
+     "GGyyYYYYYYyGG.",
+     "GyYGGGGGGGYyG.",
+     "GyGGyyyyGGyG..",
+     "wwGyyGGyyGGww.",
+     "weGGGGGGGGew..",
+     "wwGGGGGGGGww..",
+     "..GyyGGGyyG...",
+     "...kk...kk....",
+     "..kkk...kkk...",
+     "..bb.....bb.."
+    ]
+   },
+   {
+    "name": "shell_hide",
+    "palette": {
+     "g": "#4caf50",
+     "G": "#2e7d32",
+     "y": "#c8e6a0",
+     "Y": "#9ccc65",
+     "k": "#1b5e20"
+    },
+    "grid": [
+     "...GGGGGG...",
+     "..GyyyyyyG..",
+     ".GyYYYYYYyG.",
+     "GyYkkkkkkYyG",
+     "GykkyyyykkyG",
+     "GykyGGGGykyG",
+     "GyykkkkkkyyG",
+     ".GyyYYYYyyG.",
+     "..GyyyyyyG..",
+     "...GkkkkG..."
+    ]
+   },
+   {
+    "name": "spiky",
+    "palette": {
+     "r": "#c0392b",
+     "R": "#8e2a20",
+     "s": "#e0e0e0",
+     "S": "#9e9e9e",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "f": "#f1948a"
+    },
+    "grid": [
+     "..s..s..s..s..",
+     "..S..S..S..S..",
+     "RRRRRRRRRRRRRR",
+     ".RrrrrrrrrrrR.",
+     "RrrwweewweerrR",
+     "Rrrwewwewewwrr",
+     "RrrwweewweewrR",
+     ".RrrffrrffrrR.",
+     "RRRrrrrrrrrRRR",
+     "..S..S..S..S..",
+     "..s..s..s..s..",
+     "....RR..RR...."
+    ]
+   },
+   {
+    "name": "boss_escobon",
+    "palette": {
+     "b": "#8a5a2b",
+     "B": "#5e3a18",
+     "y": "#e8c068",
+     "Y": "#c79a3a",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "r": "#c0392b",
+     "s": "#3a3a3a"
+    },
+    "grid": [
+     "......bBBBBb.........",
+     "......bBssBb.........",
+     ".....bBBssBBb........",
+     ".....bBwseeBb........",
+     ".....bBBssBBb........",
+     "......bBBBBb.........",
+     "......bBBBBb.........",
+     "....wwbBBBBbww.......",
+     "...wwwbBBBBbwww......",
+     "..wwwwbBYYBbwwww.....",
+     "..wweebBYYBbeeww.....",
+     "..wwwwbBYYBbwwww.....",
+     "...wwwbBrrBbwww......",
+     "....wwbBBBBbww.......",
+     "......bBBBBb.........",
+     "......bBYYBb.........",
+     "......YyyyyY.........",
+     ".....YyYYYYyY........",
+     "....Yy.Yy.Yy.Y......",
+     "...Yy..Yy..Yy.Y.....",
+     "..Yy...Yy...Yy.Y....",
+     "..y....Yy....y.y....",
+     ".y.....Yy.....y.y...",
+     ".y.....yy......y..."
+    ]
+   },
+   {
+    "name": "boss_buho",
+    "palette": {
+     "b": "#7a5230",
+     "B": "#523616",
+     "y": "#e8b84b",
+     "Y": "#c79023",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "o": "#ff8c2b",
+     "c": "#a8753f"
+    },
+    "grid": [
+     "..bb........bb......",
+     "..bBb......bBb......",
+     ".bBBBb....bBBBb.....",
+     "bBBBBBbbbbBBBBBb...",
+     "bBBcccccccccBBBb...",
+     "bBcwwwYYYwwwcBBb...",
+     "bBcwYYwwwYYwcBBb...",
+     "bBcwYewwweYwcBBb...",
+     "bBcwYeeoeeYwcBBb...",
+     "bBccwYooooYwccBb...",
+     "bBBccwYoYwccBBBb...",
+     "bBBBccwwwccBBBBb...",
+     ".bBBBBcccBBBBBb....",
+     "..bBBBBBBBBBBb.....",
+     "...bBcccccBBb......",
+     "....bcccccbb.......",
+     "....b.ccc.b........",
+     "...bb.ooo.bb.......",
+     "..bb..ooo..bb......",
+     "......o.o.........."
+    ]
+   },
+   {
+    "name": "boss_ratking",
+    "palette": {
+     "g": "#9e9e9e",
+     "G": "#6e6e6e",
+     "p": "#f1948a",
+     "P": "#d97a8a",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "y": "#ffd700",
+     "Y": "#c9a800",
+     "k": "#3a3a3a",
+     "r": "#c0392b"
+    },
+    "grid": [
+     "...y.yy.yy.y.......",
+     "...y.yy.yy.y.......",
+     ".yyYrYYrYYrYyy.....",
+     ".yYYYYYYYYYYY......",
+     "...GGGGGGGG.......",
+     "..GGggggggGG......",
+     ".GgGwwGGwwGgG.....",
+     ".GgwweGGewwgG.....",
+     "GggwekGGkewggG....",
+     "GggGkkGGkkGggG....",
+     "GggGGppppGGggG....",
+     "Gggwwprrpwwggg....",
+     ".GgwwprrpwwgG.....",
+     "..GggppppggG......",
+     "...GggggggG......",
+     "..GGGGGGGGGG.....",
+     ".Gg.GGGGGG.gG....",
+     "Gg..GGGGGG..gG...",
+     "g...GG..GG...g...",
+     "....GG..GG......."
+    ]
+   },
+   {
+    "name": "boss_copo",
+    "palette": {
+     "w": "#ffffff",
+     "W": "#d8eef8",
+     "b": "#a8d4ec",
+     "B": "#7ab4d8",
+     "e": "#1a1a1a",
+     "p": "#f4c2d0",
+     "k": "#3a3a3a",
+     "c": "#5a9fc4"
+    },
+    "grid": [
+     "...ww......ww.......",
+     "..wWWw....wWWw......",
+     "..wWbWw..wWbWw......",
+     ".wWWbWWwwWWbWWw.....",
+     "wWWWWWWWWWWWWWWw....",
+     "wWWbbWWWWWWbbWWw....",
+     "wWbeWbWWWbWebWWw....",
+     "wWbeWbWWWbWebWWw....",
+     "wWWbbWppWbbWWWWw....",
+     "wWWWWWppWWWWWWWw....",
+     "wWWWbbbbbbWWWWWw....",
+     "wWWWWbbbbWWWWWWw....",
+     ".wWWWWWWWWWWWWw.....",
+     "..wWWWWWWWWWWw......",
+     "..wWWbbWWbbWWw......",
+     "..wWWWWWWWWWWw......",
+     ".wWWWWWWWWWWWWw.....",
+     "wWWWWWWWWWWWWWWw....",
+     "wWWw.WWWW.wWWWw....",
+     "wWw..WWWW..wWw.....",
+     ".w...WWWW...w......",
+     "....WW..WW........."
+    ]
+   },
+   {
+    "name": "item_milk",
+    "palette": {
+     "w": "#ffffff",
+     "W": "#e8e8e8",
+     "b": "#5aa9e6",
+     "B": "#3d7fc4",
+     "r": "#c0392b",
+     "k": "#3a3a3a"
+    },
+    "grid": [
+     "...kBBk...",
+     "..BBBBBB..",
+     ".BBBBBBBB.",
+     "wwwwwwwwww",
+     "wWWWWWWWWw",
+     "wWBBBBBBWw",
+     "wWBwwwwBWw",
+     "wWBwrrwBWw",
+     "wWBwrrwBWw",
+     "wWBwwwwBWw",
+     "wWWWWWWWWw",
+     "wwwwwwwwww"
+    ]
+   },
+   {
+    "name": "item_yarn",
+    "palette": {
+     "r": "#e8506e",
+     "R": "#b83050",
+     "p": "#f4889e",
+     "w": "#ffffff",
+     "k": "#3a3a3a"
+    },
+    "grid": [
+     "..RRRR....",
+     ".RrprprR..",
+     "RrpRrpRrR.",
+     "RppRrpRpr.",
+     "Rprprprpr.",
+     "RrpRrpRpR.",
+     ".RrpRrprR.",
+     "..RrprrR..",
+     "....rr....",
+     "...r......"
+    ]
+   },
+   {
+    "name": "item_star",
+    "palette": {
+     "y": "#ffd700",
+     "Y": "#e8b800",
+     "w": "#ffffff",
+     "k": "#8a6a00"
+    },
+    "grid": [
+     "....yy....",
+     "....yy....",
+     "...wyyw...",
+     "kYyyyyyYk.",
+     "yyyyyyyyyy",
+     ".YyyyyyyY.",
+     "..yyyyyy..",
+     "..yyYYyy..",
+     "..yy..yy..",
+     "..Yk..kY.."
+    ]
+   },
+   {
+    "name": "tile_qblock",
+    "palette": {
+     "y": "#ffb01f",
+     "Y": "#e89010",
+     "o": "#c87010",
+     "w": "#ffffff",
+     "k": "#5a3000",
+     "b": "#3a2000"
+    },
+    "grid": [
+     "bbbbbbbbbbbbbbbb",
+     "bYwwwwwwwwwwwwYb",
+     "bwYyyyyyyyyyyYwb",
+     "bwYyyykkkyyyyYwb",
+     "bwYyykbbbkyyyYwb",
+     "bwYyykyykbkyyYwb",
+     "bwYyyyyykbkyyYwb",
+     "bwYyyyykbkyyyYwb",
+     "bwYyyykbkyyyyYwb",
+     "bwYyyykbkyyyyYwb",
+     "bwYyyyyyyyyyyYwb",
+     "bwYyyykbkyyyyYwb",
+     "bwYyyykbkyyyyYwb",
+     "bwYyyyyyyyyyyYwb",
+     "bYwwwwwwwwwwwwYb",
+     "bbbbbbbbbbbbbbbb"
+    ]
+   },
+   {
+    "name": "tile_qused",
+    "palette": {
+     "o": "#b87830",
+     "O": "#9a5e20",
+     "d": "#6a3e10",
+     "k": "#3a2000",
+     "b": "#2a1500"
+    },
+    "grid": [
+     "bbbbbbbbbbbbbbbb",
+     "bOddddddddddddOb",
+     "bdOOOOOOOOOOOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOoooooooooOOdb",
+     "bdOOOOOOOOOOOOdb",
+     "bOddddddddddddOb",
+     "bbbbbbbbbbbbbbbb"
+    ]
+   },
+   {
+    "name": "tile_brick",
+    "palette": {
+     "r": "#b85a3a",
+     "R": "#964428",
+     "d": "#6e3018",
+     "m": "#d07a52",
+     "k": "#4a2010"
+    },
+    "grid": [
+     "mmmmmmmmmmmmmmmm",
+     "rrrrkrrrrrrkrrrr",
+     "rrrrkrrrrrrkrrrr",
+     "rrrrkrrrrrrkrrrr",
+     "kkkkkkkkkkkkkkkk",
+     "rrrrrrkrrrrrrkrr",
+     "rrrrrrkrrrrrrkrr",
+     "rrrrrrkrrrrrrkrr",
+     "kkkkkkkkkkkkkkkk",
+     "rrrkrrrrrrkrrrrr",
+     "rrrkrrrrrrkrrrrr",
+     "rrrkrrrrrrkrrrrr",
+     "kkkkkkkkkkkkkkkk",
+     "rrrrrrkrrrrrrkrr",
+     "rrrrrrkrrrrrrkrr",
+     "ddddddddddddddddd"
+    ]
+   },
+   {
+    "name": "tile_spike",
+    "palette": {
+     "s": "#c8d0d8",
+     "S": "#9aa4ae",
+     "d": "#6a727a",
+     "k": "#3a4048"
+    },
+    "grid": [
+     "..s....s....s...",
+     ".sS...sS...sS...",
+     ".SS...SS...SS...",
+     "SSdk.SSdk.SSdk..",
+     "Sdkk.Sdkk.Sdkk..",
+     "kkkkkkkkkkkkkkkk",
+     "ddddddddddddddddd",
+     "kkkkkkkkkkkkkkkk"
+    ]
+   },
+   {
+    "name": "obj_spring",
+    "palette": {
+     "r": "#d94f4f",
+     "R": "#a83030",
+     "g": "#bdbdbd",
+     "G": "#8a8a8a",
+     "k": "#3a3a3a",
+     "w": "#ffffff"
+    },
+    "grid": [
+     "kRRRRRRRRRRRRk",
+     "RwwwwwwwwwwwwR",
+     "RrrrrrrrrrrrR",
+     "kRRRRRRRRRRRk",
+     "GGGGGGGGGGGGGG",
+     "kkGkkGkkGkkGGk",
+     "GGGGGGGGGGGGGG",
+     "kkGkkGkkGkkGGk",
+     "GGGGGGGGGGGGGG",
+     "kGGGGGGGGGGGGk"
+    ]
+   },
+   {
+    "name": "obj_checkpoint",
+    "palette": {
+     "k": "#5a4a3a",
+     "K": "#3a2e20",
+     "r": "#e85050",
+     "R": "#b83838",
+     "w": "#ffffff",
+     "y": "#ffd700"
+    },
+    "grid": [
+     "yK........",
+     "yKrrrrrr..",
+     "yKrrrrrrr.",
+     "yKrwwwwrr.",
+     "yKrwrrwrr.",
+     "yKrwrrwrr.",
+     "yKrwwwwrr.",
+     "yKrrrrrrr.",
+     "yKrrrrrr..",
+     "yK........",
+     "yK........",
+     "kK........",
+     "kK........",
+     "kK........",
+     "kK........",
+     "kK........",
+     "kK........",
+     "kK........",
+     "KKKKKK....",
+     "KKKKKKKK.."
+    ]
+   },
+   {
+    "name": "omi_jump",
+    "palette": {
+     "g": "#5a5a5a",
+     "G": "#3a3a3a",
+     "d": "#2a2a2a",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "p": "#f4a8b8",
+     "n": "#d88898"
+    },
+    "grid": [
+     "..G......G......",
+     ".GdG....GdG.....",
+     ".GgdGGGGdgG.....",
+     "GggGGGGGGggG....",
+     "GgwwGGGGwwgG....",
+     "GgweGGGGewgG....",
+     "Ggggpnpgggg G...",
+     "Gggggppggggg....",
+     "GGgggggggggG....",
+     "dGGgggggggGd....",
+     "..dGGGGGGGd.....",
+     "..GdwwwwdG......",
+     ".GdgggggdG......",
+     ".Gdg....gdG.....",
+     "..GG....GG.....",
+     "..dd....dd....."
+    ]
+   },
+   {
+    "name": "omi_hurt",
+    "palette": {
+     "g": "#5a5a5a",
+     "G": "#3a3a3a",
+     "d": "#2a2a2a",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "p": "#f4a8b8",
+     "x": "#ffd700",
+     "s": "#ff5050"
+    },
+    "grid": [
+     "x.G....G.x......",
+     ".GdG..GdG.......",
+     "GgdGGGGdgG......",
+     "xggGGGGGggx.....",
+     "GgxwGGwxgG......",
+     "Ggw e ewgG......",
+     "GggsppspggG.....",
+     "GggGGGGGggG.....",
+     "dGgggggggGd.....",
+     "..GgggggG.......",
+     "..GgGGGgG.......",
+     "..GwwwwwG.......",
+     "..GdgggdG......",
+     ".Gd.gg.dG......",
+     "..GG..GG.......",
+     "..dd..dd......."
+    ]
+   },
+   {
+    "name": "omi_crouch",
+    "palette": {
+     "g": "#5a5a5a",
+     "G": "#3a3a3a",
+     "d": "#2a2a2a",
+     "w": "#ffffff",
+     "e": "#1a1a1a",
+     "p": "#f4a8b8",
+     "n": "#d88898"
+    },
+    "grid": [
+     "G..........G....",
+     "dG........Gd....",
+     "dgGGGGGGGGgd....",
+     "GgGwwGGwwGgG....",
+     "GgGweGGewGgG....",
+     "Gggggpnpggggg...",
+     "Gggggppgggggg...",
+     "dGggggggggggGd..",
+     "dGggggggggggGd..",
+     "GGGGGGGGGGGGGG..",
+     "GdwwGGGGGGwwdG..",
+     "ddddGGGGGGdddd.."
+    ]
+   }
+  ]
+ },
+ "enemies": {
+  "enemies": "{\"mouse\": {\"hp\": 1, \"move\": {\"type\": \"walk\", \"speed\": 0.6, \"direction\": \"left\", \"turnsAtEdge\": true, \"turnsAtWall\": true, \"fallsOffLedges\": false, \"patrolColsHint\": \"camina entre los bordes de su plataforma; si no hay borde rebota en muros\", \"notes\": \"raton basico, ritmo lento de tutorial M1. A partir de M3 puede aparecer variante rapida speed 0.9 (mismo id).\"}, \"attack\": {\"type\": \"none\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\", \"shell_slide\"], \"contactDamage\": 1, \"notes\": \"Enemigo introductorio. Stomp lo mata al instante y rebota al jugador (vy=-4.5). Bola de estambre (yarn) lo mata a distancia. Una bola le quita 1 hp. Cae por plataformas one-way? no, las trata como suelo. Da 100 pts al morir.\"}, \"broom\": {\"hp\": 1, \"move\": {\"type\": \"hop\", \"hopVx\": 0.9, \"hopVy\": -5.0, \"hopIntervalFrames\": 70, \"groundedPauseFrames\": 18, \"direction\": \"toward_player_x\", \"fallsOffLedges\": true, \"notes\": \"Escoba magica que avanza a saltitos cortos. Cada 70 frames inicia un salto en arco hacia el jugador; entre saltos hace una pausa de 18f en el suelo donde es facil pisarla.\"}, \"attack\": {\"type\": \"none\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\", \"shell_slide\"], \"contactDamage\": 1, \"notes\": \"Version mini del jefe escobon. Solo es vulnerable de forma comoda durante la pausa en suelo (la cabeza-cerda queda quieta). Pisarla mientras esta en el aire tambien funciona pero es mas dificil. Stomp -> muere, rebote vy=-4.8. Aparece en M1 como teaser del jefe.\"}, \"fly\": {\"hp\": 1, \"move\": {\"type\": \"sine_fly\", \"vx\": 0.7, \"direction\": \"left\", \"amplitudeTiles\": 1.5, \"periodFrames\": 90, \"baseRowHint\": \"fila 5..8 area jugable\", \"ignoresGravity\": true, \"notes\": \"Vuela horizontal a vx 0.7 mientras oscila en seno: y = baseY + amplitud*sin(2*PI*t/periodo). Amplitud ~24px (1.5 tiles), periodo 90f. Cruza el nivel y al salir de pantalla reaparece o desaparece segun spawn.\"}, \"attack\": {\"type\": \"none\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\", \"shell_slide\"], \"contactDamage\": 1, \"notes\": \"Mecanica nueva de M2: enemigo aereo que obliga a cronometrar saltos. Pisable en el punto bajo de su seno (rebote vy=-4.5). Yarn es la forma mas fiable de matarla. No persigue, solo patrulla su carril. 150 pts.\"}, \"shooter\": {\"hp\": 1, \"move\": {\"type\": \"static\", \"speed\": 0, \"facing\": \"toward_player_x\", \"notes\": \"Fijo en su tile (planta/torreta-rata). No se desplaza, solo puede voltear su mira hacia el lado del jugador.\"}, \"attack\": {\"type\": \"projectile\", \"projectileId\": \"shot\", \"projectileVx\": 1.8, \"projectileVy\": 0, \"projectileGravity\": 0, \"cooldownFrames\": 120, \"windupFrames\": 25, \"telegraph\": \"parpadea/abre la boca 25f antes de disparar\", \"rangeTiles\": \"dispara siempre (proyectil viaja recto hasta salir de pantalla o chocar muro)\", \"projectileDamage\": 1, \"notes\": \"Cadencia 120f (2s). Proyectil horizontal lento (1.8 px/f) sin gravedad, esquivable saltando o agachandose si hay hueco. El disparo muere al tocar muro o jugador.\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\", \"shell_slide\"], \"contactDamage\": 1, \"notes\": \"Mecanica nueva de M3. El cuerpo es pisable (rebote vy=-4.5) y muere de 1 stomp; lo dificil es acercarse entre disparos. Su proyectil NO es destruible por yarn (yarn solo mata enemigos solidos), o opcionalmente las bolas se anulan entre si (decision del programador; recomendado: no se anulan). 200 pts.\"}, \"shell\": {\"hp\": 1, \"move\": {\"type\": \"walk\", \"speed\": 0.55, \"direction\": \"left\", \"turnsAtEdge\": true, \"turnsAtWall\": true, \"fallsOffLedges\": false}, \"attack\": {\"type\": \"kick_slide\", \"notes\": \"Caparazon-gato con 3 estados. Ver states.\"}, \"states\": {\"walking\": {\"speed\": 0.55, \"stompResult\": \"pasa a hidden, jugador rebota vy=-4.5\", \"contactDamage\": 1}, \"hidden\": {\"speed\": 0, \"duration\": \"indefinido hasta interaccion; tras 480f de quietud (8s) puede re-emerger a walking con animacion de aviso 60f antes\", \"onSideTouch\": \"se convierte en sliding pateado en la direccion opuesta al jugador\", \"onStompAgain\": \"tambien lo patea (sale deslizando)\", \"contactDamage\": 0, \"notes\": \"Quieto como caparazon. Pisable de nuevo sin dano para el jugador; tocarlo de lado lo patea.\"}, \"sliding\": {\"speed\": 4.2, \"turnsAtWall\": true, \"fallsOffLedges\": true, \"contactDamage\": 1, \"killsOtherEnemies\": true, \"notes\": \"Se desliza muy rapido (4.2 px/f). Mata a CUALQUIER enemigo que toque (mouse, broom, fly, shooter, otro shell, incluso da 1 golpe a jefes si encaja). Si el jugador lo toca de lado mientras desliza, recibe 1 dano. Pisarlo por arriba lo detiene -> vuelve a hidden (rebote vy=-4.5). Rebota en muros, cae por bordes.\"}}, \"weakness\": [\"yarn\", \"star\", \"stomp_to_hide\"], \"contactDamage\": 1, \"notes\": \"Mecanica nueva de M3. Combo clave: patearlo por un pasillo limpia filas de enemigos. CUIDADO de friendly fire visual: si rebota en muro puede volver hacia el jugador. Yarn lo mata directo en cualquier estado. Star lo ignora. 100 pts al esconder, +bonus por cadena si mata enemigos deslizando.\"}, \"spiky\": {\"hp\": 1, \"move\": {\"type\": \"walk\", \"speed\": 0.7, \"direction\": \"left\", \"turnsAtEdge\": true, \"turnsAtWall\": true, \"fallsOffLedges\": false, \"notes\": \"Pinchudo (erizo-rata o gato con puas) que camina como mouse pero NO se puede pisar.\"}, \"attack\": {\"type\": \"contact_only\", \"notes\": \"No tiene ataque propio; su defensa son las puas superiores.\"}, \"weakness\": [\"yarn\", \"star\", \"shell_slide\"], \"antiWeakness\": [\"stomp\"], \"contactDamage\": 1, \"notes\": \"Mecanica nueva de M4. Si el jugador intenta pisarlo (lo toca por arriba) recibe 1 dano y rebota hacia atras (vy=-4, vx alejandose) en vez de matarlo. SOLO muere por yarn (bola), por star, o por un shell deslizando. Esto fuerza a usar power-ups o esquivar. Combinado con hielo resbaladizo de M4 es muy peligroso. 200 pts.\"}}",
+  "bosses": "{\"escobon\": {\"hp\": 3, \"world\": 1, \"level\": \"1-4\", \"move\": {\"type\": \"hop_charge\", \"patrolVx\": 1.1, \"hopVy\": -6.0, \"hopIntervalFrames\": 90, \"arenaBounceWalls\": true, \"notes\": \"Escoba gigante que rebota de pared a pared del arena dando saltos. Avanza a 1.1 px/f horizontal y cada 90f hace un salto alto (vy -6.0) creando arcos. Al tocar pared invierte direccion.\"}, \"attack\": {\"phases\": [{\"hpAtOrAbove\": 2, \"pattern\": \"saltos lentos pared-a-pared, intervalo 90f, telegrafo de agachado 20f antes de saltar\"}, {\"hpAtOrBelow\": 1, \"pattern\": \"enfurece: patrolVx 1.6, hopIntervalFrames 60, ocasionalmente suelta 1 'bola de polvo' (proyectil lento vx 1.4) al aterrizar\"}], \"telegraph\": \"se agacha/comprime 20f antes de cada salto\", \"contactDamageNote\": \"tocar el palo/cerdas dana 1\"}, \"stompsToKill\": 3, \"stompResult\": {\"onHit\": \"pierde 1 hp, salta hacia atras retroceso, jugador rebota vy=-5\", \"invulnFrames\": 90, \"invulnVisual\": \"parpadeo blanco 90f, intocable y sin danar durante invuln\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\"], \"contactDamage\": 1, \"notes\": \"Jefe tutorial de M1, ritmo amplio y predecible. 3 pisotones. Tras cada golpe: 1.5s de invulnerabilidad parpadeando durante los cuales sigue moviendose pero no recibe ni causa dano por contacto. Yarn cuenta como 1 golpe tambien (necesita 3 bolas). Arena cerrada por muros laterales. Recompensa: libera pista de Vale.\"}, \"buho\": {\"hp\": 3, \"world\": 2, \"level\": \"2-4\", \"move\": {\"type\": \"fly_swoop\", \"hoverVx\": 1.0, \"hoverRowHint\": \"fila 2..3 (alto, fuera de alcance normal)\", \"swoopVy\": 5.5, \"swoopReturnVy\": -4.0, \"swoopIntervalFrames\": 150, \"ignoresGravity\": true, \"notes\": \"Buho que flota alto cruzando el arena a 1.0 px/f. Cada 150f hace una picada (swoop) bajando hasta la altura del jugador y volviendo a subir.\"}, \"attack\": {\"phases\": [{\"hpAtOrAbove\": 2, \"pattern\": \"swoop cada 150f; telegrafo: se detiene y aletea 30f mirando al jugador antes de picar. Al subir suelta 2 plumas-proyectil que caen con gravedad 0.2, vx +-0.8\"}, {\"hpAtOrBelow\": 1, \"pattern\": \"swoopIntervalFrames 100, suelta 3 plumas, hover mas erratico cambiando de altura\"}], \"telegraph\": \"aleteo estacionario 30f antes del swoop\", \"projectile\": {\"id\": \"feather\", \"vyInit\": 1.0, \"gravity\": 0.2, \"vxSpread\": 0.8, \"damage\": 1}}, \"stompsToKill\": 3, \"stompResult\": {\"onHit\": \"pierde 1 hp, sube de golpe vy=-6 aturdido, jugador rebota vy=-5\", \"invulnFrames\": 90, \"windowToHit\": \"SOLO es pisable durante el swoop (cuando baja a altura del jugador) o si hay plataformas/resortes para alcanzarlo arriba\", \"notes\": \"La clave de M2 (doble salto de Nikky + resortes) ayuda a alcanzarlo. Yarn lo alcanza arriba sin necesidad de saltar.\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\"], \"contactDamage\": 1, \"notes\": \"Jefe de M2. Recompensa al doble salto/yarn aprendidos. 3 pisotones, invuln 90f. Plumas caen como amenaza de zona. Arena con un par de plataformas one-way para subir.\"}, \"ratking\": {\"hp\": 3, \"hpFinal\": 5, \"world\": 3, \"levels\": [\"3-4 (aparece y escapa)\", \"5-4 (jefe final)\"], \"move\": {\"type\": \"scepter_charge\", \"patrolVx\": 1.3, \"chargeVx\": 3.2, \"chargeWindupFrames\": 35, \"jumpVy\": -6.5, \"notes\": \"M3: Rey Rata aparece, se burla y tras recibir golpes ESCAPA (cinematica, no muere). M5: pelea final completa con 5 hp.\"}, \"attack\": {\"m3\": {\"hp\": 3, \"pattern\": \"embiste de lado a lado (charge a 3.2 px/f con telegrafo de 35f rascando el suelo) y entre embestidas invoca 1-2 mouse desde los bordes. Tras 3 pisotones huye en cinematica.\", \"summon\": {\"enemyId\": \"mouse\", \"everyFrames\": 240, \"max\": 2}}, \"m5_final\": {\"hp\": 5, \"phases\": [{\"hpAtOrAbove\": 4, \"pattern\": \"embestidas charge 3.2 + invoca mouse cada 240f (max 2)\"}, {\"hpRange\": \"3..2\", \"pattern\": \"charge 3.6, lanza cetro como bumeran (proyectil que va y vuelve, vx 2.5, damage 1) cada 130f, salta creando onda de choque al aterrizar (zona de dano 1 tile a cada lado, telegrafo 25f)\"}, {\"hpAtOrBelow\": 1, \"pattern\": \"enrabiado: charge 4.0, invoca spiky (no shell) cada 200f para impedir contraataque facil, bumeran cada 90f, salto-onda mas frecuente. Suelo puede tener lava (tile 8) que evita acorralarlo\"}]}, \"telegraph\": \"rasca el suelo 35f antes de embestir; alza el cetro 25f antes del salto-onda\"}, \"stompsToKill\": {\"m3\": 3, \"m5\": 5}, \"stompResult\": {\"onHit\": \"pierde 1 hp, retrocede dando un salto vy=-6, jugador rebota vy=-5\", \"invulnFrames\": 75, \"invulnVisual\": \"parpadeo rojo, sigue moviendo pero no embiste durante invuln\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\"], \"contactDamage\": 1, \"notes\": \"Villano real. M3 es un encuentro-escape (baja a 0 'hp de fase' = huye, narrativa). M5 es el climax: 5 pisotones, 3 fases por umbral de hp, invuln 75f (mas corta = mas dificil). Combina todo: embestida, proyectil bumeran, onda de salto, invocaciones e ideal con lava en bordes. Tras vencerlo se libera a Omi de la opresion y se recuperan las cartas.\"}, \"copo\": {\"hp\": 4, \"world\": 4, \"level\": \"4-4\", \"move\": {\"type\": \"ice_slide_jump\", \"slideVx\": 1.5, \"iceFriction\": 0.02, \"bigJumpVy\": -7.0, \"jumpIntervalFrames\": 120, \"notes\": \"Yeti-gato copo. Patina por el suelo helado con muy poca friccion (resbala, sobre-desliza al frenar). Cada 120f da un gran salto.\"}, \"attack\": {\"phases\": [{\"hpAtOrAbove\": 3, \"pattern\": \"patina de lado a lado; al aterrizar de su salto crea 2 estalactitas/bolas de nieve que caen de arriba (telegrafo: grieta en el techo 40f antes), proyectil vy gravedad 0.25 damage 1\"}, {\"hpRange\": \"2\", \"pattern\": \"lanza 'aliento helado' horizontal (3 bolas en abanico vx 1.6, +-0.6 vy) cada 110f, slideVx 2.0\"}, {\"hpAtOrBelow\": 1, \"pattern\": \"furia: salta mas seguido (90f), genera placas de hielo en el suelo que vuelven resbaladizo todo el arena, estalactitas x3 al aterrizar\"}], \"telegraph\": \"grieta en techo 40f antes de estalactitas; infla pecho 25f antes del aliento helado\", \"projectile\": {\"id\": \"icechunk\", \"gravity\": 0.25, \"damage\": 1}}, \"stompsToKill\": 4, \"stompResult\": {\"onHit\": \"pierde 1 hp, resbala hacia atras a alta velocidad, jugador rebota vy=-5\", \"invulnFrames\": 80, \"invulnVisual\": \"parpadeo celeste\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\"], \"contactDamage\": 1, \"notes\": \"Jefe de M4. 4 pisotones. El hielo del arena hace que tanto el jugador como copo resbalen, dificultando el posicionamiento para el stomp. Yarn ayuda mucho aqui por la dificultad de acercarse. Invuln 80f. Estalactitas premian moverse, no quedarse quieto.\"}, \"vale\": {\"hp\": 4, \"world\": 5, \"level\": \"5-3\", \"move\": {\"type\": \"controlled_dash_jump\", \"dashVx\": 2.6, \"jumpVy\": -7.2, \"actionIntervalFrames\": 100, \"notes\": \"Vale, la hermana, esta CONTROLADA/forzada por el Rey Rata (aura oscura). No es villana: hay que 'despertarla' a base de pisotones, no matarla. Se mueve agil con dashes y saltos altos.\"}, \"attack\": {\"phases\": [{\"hpAtOrAbove\": 3, \"pattern\": \"dash de lado a lado (2.6 px/f, telegrafo 25f) y saltos; lanza 'garras de sombra' (2 proyectiles vx +-1.8 damage 1) cada 120f. Combate sentido, ella duda/se detiene a veces (ventanas de 30f para pisarla)\"}, {\"hpRange\": \"2\", \"pattern\": \"mas rapida (dashVx 3.2), 3 garras en abanico cada 100f, doble salto propio\"}, {\"hpAtOrBelow\": 1, \"pattern\": \"el aura se resquebraja: ataques mas debiles e intermitentes, pausas de duda mas largas (45f) -> ventana clara para el golpe final que la 'despierta'\"}], \"telegraph\": \"destello del aura oscura 25f antes de dash/garra\", \"projectile\": {\"id\": \"shadowclaw\", \"vy\": 0, \"damage\": 1}}, \"stompsToKill\": 4, \"stompResult\": {\"onHit\": \"pierde 1 hp (= 'despierta' un poco), retrocede dando un salto, jugador rebota vy=-5, el aura oscura parpadea\", \"invulnFrames\": 70, \"invulnVisual\": \"parpadeo violeta-sombra\"}, \"weakness\": [\"stomp\", \"yarn\", \"star\"], \"contactDamage\": 1, \"notes\": \"Jefe de 5-3, NO es la villana real. 4 pisotones para 'despertarla' y liberarla del control del Rey Rata; al vencerla NO muere: se libera y se une/abre paso al jefe final (5-4 ratking). Tono emocional: justa y agil, con ventanas de duda que la hacen vencible sin sentirse cruel. Invuln 70f.\"}}"
+ },
+ "levels": [
+  {
+   "id": "1-1",
+   "world": 1,
+   "name": "El Callejon de Omi",
+   "theme": "humble",
+   "w": 58,
+   "startX": 2,
+   "goalX": 55,
+   "boss": null,
+   "hint": "Salta con ESPACIO. Golpea los bloques ? por debajo.",
+   "gaps": [
+    {
+     "x": 20,
+     "w": 2
+    },
+    {
+     "x": 38,
+     "w": 2
+    }
+   ],
+   "solids": [
+    {
+     "x": 14,
+     "y": 11,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 27,
+     "y": 10,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 44,
+     "y": 11,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 31,
+     "y": 8,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 9,
+     "y": 8,
+     "item": "coin"
+    },
+    {
+     "x": 24,
+     "y": 8,
+     "item": "milk"
+    },
+    {
+     "x": 46,
+     "y": 8,
+     "item": "coin"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 10,
+     "y": 8
+    },
+    {
+     "x": 11,
+     "y": 8
+    },
+    {
+     "x": 23,
+     "y": 8
+    },
+    {
+     "x": 25,
+     "y": 8
+    }
+   ],
+   "coins": [
+    [
+     9,
+     6
+    ],
+    [
+     14,
+     10
+    ],
+    [
+     20,
+     7
+    ],
+    [
+     21,
+     7
+    ],
+    [
+     27,
+     9
+    ],
+    [
+     28,
+     9
+    ],
+    [
+     29,
+     9
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     33,
+     7
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     50,
+     11
+    ]
+   ],
+   "hearts": [],
+   "enemies": [
+    {
+     "x": 16,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 30,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 40,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 48,
+     "y": 12,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "1-2",
+   "world": 1,
+   "name": "Tejados Humildes",
+   "theme": "humble",
+   "w": 64,
+   "startX": 2,
+   "goalX": 61,
+   "boss": null,
+   "hint": "La leche te hace crecer y aguantar un golpe.",
+   "gaps": [
+    {
+     "x": 18,
+     "w": 3
+    },
+    {
+     "x": 34,
+     "w": 3
+    },
+    {
+     "x": 48,
+     "w": 2
+    }
+   ],
+   "solids": [
+    {
+     "x": 8,
+     "y": 10,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "x": 13,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 23,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 38,
+     "y": 10,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "x": 42,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 52,
+     "y": 10,
+     "w": 3,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 27,
+     "y": 7,
+     "w": 4
+    },
+    {
+     "x": 44,
+     "y": 6,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 13,
+     "y": 7,
+     "item": "coin"
+    },
+    {
+     "x": 24,
+     "y": 6,
+     "item": "coins3"
+    },
+    {
+     "x": 43,
+     "y": 5,
+     "item": "milk"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 12,
+     "y": 7
+    },
+    {
+     "x": 14,
+     "y": 7
+    },
+    {
+     "x": 25,
+     "y": 9
+    },
+    {
+     "x": 54,
+     "y": 7,
+     "item": "coin"
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 33
+    }
+   ],
+   "coins": [
+    [
+     8,
+     9
+    ],
+    [
+     13,
+     6
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     27,
+     6
+    ],
+    [
+     28,
+     6
+    ],
+    [
+     29,
+     6
+    ],
+    [
+     34,
+     8
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     48,
+     9
+    ],
+    [
+     52,
+     9
+    ],
+    [
+     57,
+     11
+    ]
+   ],
+   "hearts": [
+    [
+     42,
+     7
+    ]
+   ],
+   "enemies": [
+    {
+     "x": 11,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 24,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 36,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 46,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 56,
+     "y": 12,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "1-3",
+   "world": 1,
+   "name": "La Carrera del Raton",
+   "theme": "humble",
+   "w": 70,
+   "startX": 2,
+   "goalX": 67,
+   "boss": null,
+   "hint": null,
+   "gaps": [
+    {
+     "x": 15,
+     "w": 3
+    },
+    {
+     "x": 28,
+     "w": 3
+    },
+    {
+     "x": 40,
+     "w": 4
+    },
+    {
+     "x": 55,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 10,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 20,
+     "y": 10,
+     "w": 3,
+     "h": 2
+    },
+    {
+     "x": 24,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 34,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 46,
+     "y": 10,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "x": 50,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 60,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 13,
+     "y": 7,
+     "w": 3
+    },
+    {
+     "x": 30,
+     "y": 7,
+     "w": 4
+    },
+    {
+     "x": 44,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 57,
+     "y": 6,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 11,
+     "y": 6,
+     "item": "milk"
+    },
+    {
+     "x": 35,
+     "y": 6,
+     "item": "coins3"
+    },
+    {
+     "x": 51,
+     "y": 5,
+     "item": "star"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 34,
+     "y": 6
+    },
+    {
+     "x": 36,
+     "y": 6
+    },
+    {
+     "x": 50,
+     "y": 5
+    },
+    {
+     "x": 52,
+     "y": 5
+    }
+   ],
+   "spikes": [
+    {
+     "x": 42,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 38
+    }
+   ],
+   "coins": [
+    [
+     10,
+     8
+    ],
+    [
+     13,
+     6
+    ],
+    [
+     14,
+     6
+    ],
+    [
+     15,
+     6
+    ],
+    [
+     20,
+     9
+    ],
+    [
+     24,
+     7
+    ],
+    [
+     28,
+     6
+    ],
+    [
+     30,
+     6
+    ],
+    [
+     31,
+     6
+    ],
+    [
+     35,
+     5
+    ],
+    [
+     40,
+     7
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     46,
+     9
+    ],
+    [
+     51,
+     4
+    ],
+    [
+     57,
+     5
+    ],
+    [
+     60,
+     8
+    ],
+    [
+     64,
+     11
+    ]
+   ],
+   "hearts": [],
+   "enemies": [
+    {
+     "x": 8,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 22,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 26,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 38,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 48,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 62,
+     "y": 12,
+     "type": "broom"
+    }
+   ]
+  },
+  {
+   "id": "1-4",
+   "world": 1,
+   "name": "El Escobon Gruñon",
+   "theme": "humble",
+   "w": 26,
+   "startX": 2,
+   "goalX": null,
+   "boss": "escobon",
+   "hint": "Sube a las plataformas para esquivar sus barridos. Pisa al jefe cuando baje.",
+   "gaps": [],
+   "solids": [
+    {
+     "x": 5,
+     "y": 10,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 19,
+     "y": 10,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 11,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 8,
+     "y": 7,
+     "w": 2
+    },
+    {
+     "x": 16,
+     "y": 7,
+     "w": 2
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 2,
+     "y": 8,
+     "item": "milk"
+    },
+    {
+     "x": 23,
+     "y": 8,
+     "item": "milk"
+    }
+   ],
+   "bricks": [],
+   "coins": [
+    [
+     5,
+     9
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     19,
+     9
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     17,
+     6
+    ]
+   ],
+   "hearts": [],
+   "enemies": [],
+   "powerups": []
+  },
+  {
+   "id": "2-1",
+   "world": 2,
+   "name": "Sendero del Parque",
+   "theme": "park",
+   "w": 62,
+   "startX": 2,
+   "goalX": 59,
+   "boss": null,
+   "hint": "Nikky te dio el doble salto: pulsa salto otra vez en el aire",
+   "gaps": [
+    {
+     "x": 16,
+     "w": 3
+    },
+    {
+     "x": 34,
+     "w": 3
+    },
+    {
+     "x": 48,
+     "w": 4
+    }
+   ],
+   "solids": [
+    {
+     "x": 9,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 22,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 27,
+     "y": 6,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 40,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 53,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 13,
+     "y": 7,
+     "w": 3
+    },
+    {
+     "x": 30,
+     "y": 8,
+     "w": 3
+    },
+    {
+     "x": 44,
+     "y": 7,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 10,
+     "y": 6,
+     "item": "coin"
+    },
+    {
+     "x": 28,
+     "y": 3,
+     "item": "milk"
+    },
+    {
+     "x": 54,
+     "y": 5,
+     "item": "coin"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 9,
+     "y": 6
+    },
+    {
+     "x": 11,
+     "y": 6
+    },
+    {
+     "x": 27,
+     "y": 3,
+     "item": "coin"
+    },
+    {
+     "x": 29,
+     "y": 3
+    }
+   ],
+   "spikes": [],
+   "lava": [],
+   "movers": [],
+   "fallers": [],
+   "springs": [],
+   "checkpoints": [
+    {
+     "x": 32
+    }
+   ],
+   "coins": [
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     17,
+     9
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     27,
+     5
+    ],
+    [
+     28,
+     5
+    ],
+    [
+     35,
+     9
+    ],
+    [
+     36,
+     9
+    ],
+    [
+     44,
+     6
+    ],
+    [
+     45,
+     6
+    ],
+    [
+     54,
+     7
+    ]
+   ],
+   "hearts": [],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 7,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 14,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 23,
+     "y": 7,
+     "type": "fly"
+    },
+    {
+     "x": 38,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 42,
+     "y": 12,
+     "type": "broom"
+    },
+    {
+     "x": 51,
+     "y": 12,
+     "type": "fly"
+    }
+   ]
+  },
+  {
+   "id": "2-2",
+   "world": 2,
+   "name": "Saltos entre Arboles",
+   "theme": "park",
+   "w": 68,
+   "startX": 2,
+   "goalX": 65,
+   "boss": null,
+   "hint": "Los resortes te lanzan muy alto: usalos para alcanzar lo de arriba",
+   "gaps": [
+    {
+     "x": 14,
+     "w": 3
+    },
+    {
+     "x": 28,
+     "w": 4
+    },
+    {
+     "x": 44,
+     "w": 3
+    },
+    {
+     "x": 56,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 8,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 20,
+     "y": 7,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 24,
+     "y": 4,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 36,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 48,
+     "y": 6,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 60,
+     "y": 7,
+     "w": 3,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 11,
+     "y": 7,
+     "w": 3
+    },
+    {
+     "x": 33,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 40,
+     "y": 5,
+     "w": 3
+    },
+    {
+     "x": 52,
+     "y": 8,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 21,
+     "y": 4,
+     "item": "yarn"
+    },
+    {
+     "x": 49,
+     "y": 3,
+     "item": "coins3"
+    },
+    {
+     "x": 61,
+     "y": 4,
+     "item": "coin"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 24,
+     "y": 2
+    },
+    {
+     "x": 25,
+     "y": 2
+    },
+    {
+     "x": 26,
+     "y": 2
+    }
+   ],
+   "spikes": [
+    {
+     "x": 31,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [],
+   "movers": [],
+   "fallers": [],
+   "springs": [
+    {
+     "x": 18,
+     "y": 11
+    },
+    {
+     "x": 38,
+     "y": 11
+    },
+    {
+     "x": 58,
+     "y": 11
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 35
+    }
+   ],
+   "coins": [
+    [
+     8,
+     8
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     13,
+     6
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     24,
+     3
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     26,
+     3
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     34,
+     5
+    ],
+    [
+     40,
+     4
+    ],
+    [
+     41,
+     4
+    ],
+    [
+     48,
+     5
+    ],
+    [
+     52,
+     7
+    ],
+    [
+     60,
+     6
+    ]
+   ],
+   "hearts": [
+    [
+     24,
+     1
+    ]
+   ],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 6,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 12,
+     "y": 12,
+     "type": "broom"
+    },
+    {
+     "x": 23,
+     "y": 12,
+     "type": "fly"
+    },
+    {
+     "x": 35,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 46,
+     "y": 12,
+     "type": "fly"
+    },
+    {
+     "x": 50,
+     "y": 5,
+     "type": "fly"
+    },
+    {
+     "x": 62,
+     "y": 12,
+     "type": "broom"
+    }
+   ]
+  },
+  {
+   "id": "2-3",
+   "world": 2,
+   "name": "Claro de los Estambres",
+   "theme": "park",
+   "w": 72,
+   "startX": 2,
+   "goalX": 69,
+   "boss": null,
+   "hint": "Con el estambre lanza bolas: presiona disparo contra los enemigos",
+   "gaps": [
+    {
+     "x": 12,
+     "w": 3
+    },
+    {
+     "x": 24,
+     "w": 4
+    },
+    {
+     "x": 38,
+     "w": 4
+    },
+    {
+     "x": 52,
+     "w": 3
+    },
+    {
+     "x": 62,
+     "w": 4
+    }
+   ],
+   "solids": [
+    {
+     "x": 7,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 17,
+     "y": 6,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 30,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 33,
+     "y": 4,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 45,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 56,
+     "y": 6,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 66,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 10,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 21,
+     "y": 4,
+     "w": 3
+    },
+    {
+     "x": 42,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 48,
+     "y": 5,
+     "w": 3
+    },
+    {
+     "x": 59,
+     "y": 4,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 18,
+     "y": 3,
+     "item": "yarn"
+    },
+    {
+     "x": 34,
+     "y": 1,
+     "item": "star"
+    },
+    {
+     "x": 57,
+     "y": 3,
+     "item": "coins3"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 17,
+     "y": 3
+    },
+    {
+     "x": 19,
+     "y": 3
+    },
+    {
+     "x": 56,
+     "y": 3
+    },
+    {
+     "x": 58,
+     "y": 3
+    }
+   ],
+   "spikes": [
+    {
+     "x": 27,
+     "y": 11,
+     "w": 2
+    },
+    {
+     "x": 50,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [],
+   "movers": [],
+   "fallers": [],
+   "springs": [
+    {
+     "x": 15,
+     "y": 11
+    },
+    {
+     "x": 40,
+     "y": 11
+    },
+    {
+     "x": 54,
+     "y": 11
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 36
+    }
+   ],
+   "coins": [
+    [
+     7,
+     7
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     18,
+     2
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     22,
+     3
+    ],
+    [
+     33,
+     3
+    ],
+    [
+     34,
+     3
+    ],
+    [
+     35,
+     3
+    ],
+    [
+     42,
+     5
+    ],
+    [
+     48,
+     4
+    ],
+    [
+     49,
+     4
+    ],
+    [
+     56,
+     5
+    ],
+    [
+     59,
+     3
+    ],
+    [
+     66,
+     7
+    ],
+    [
+     67,
+     7
+    ]
+   ],
+   "hearts": [],
+   "powerups": [
+    {
+     "x": 45,
+     "y": 7,
+     "type": "yarn"
+    }
+   ],
+   "enemies": [
+    {
+     "x": 6,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 14,
+     "y": 12,
+     "type": "broom"
+    },
+    {
+     "x": 20,
+     "y": 12,
+     "type": "fly"
+    },
+    {
+     "x": 30,
+     "y": 6,
+     "type": "fly"
+    },
+    {
+     "x": 36,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 44,
+     "y": 12,
+     "type": "broom"
+    },
+    {
+     "x": 53,
+     "y": 12,
+     "type": "fly"
+    },
+    {
+     "x": 64,
+     "y": 12,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "2-4",
+   "world": 2,
+   "name": "El Buho del Bosque",
+   "theme": "park",
+   "w": 26,
+   "startX": 2,
+   "goalX": null,
+   "boss": "buho",
+   "hint": "El Buho vuela alto: usa los resortes y las plataformas para golpearlo",
+   "gaps": [],
+   "solids": [
+    {
+     "x": 5,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 11,
+     "y": 6,
+     "w": 4,
+     "h": 1
+    },
+    {
+     "x": 19,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 8,
+     "y": 9,
+     "w": 2
+    },
+    {
+     "x": 16,
+     "y": 9,
+     "w": 2
+    }
+   ],
+   "qblocks": [],
+   "bricks": [],
+   "spikes": [],
+   "lava": [],
+   "movers": [
+    {
+     "x": 11,
+     "y": 4,
+     "w": 3,
+     "axis": "h",
+     "range": 4,
+     "speed": 0.6
+    }
+   ],
+   "fallers": [],
+   "springs": [
+    {
+     "x": 3,
+     "y": 11
+    },
+    {
+     "x": 13,
+     "y": 11
+    },
+    {
+     "x": 22,
+     "y": 11
+    }
+   ],
+   "checkpoints": [],
+   "coins": [
+    [
+     12,
+     5
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     20,
+     7
+    ]
+   ],
+   "hearts": [],
+   "powerups": [],
+   "enemies": []
+  },
+  {
+   "id": "3-1",
+   "world": 3,
+   "name": "Lluvia en el Barrio",
+   "theme": "sewer",
+   "w": 62,
+   "startX": 2,
+   "goalX": 59,
+   "boss": null,
+   "hint": "Cuidado: el agua hace dano. Salta los charcos.",
+   "gaps": [
+    {
+     "x": 14,
+     "w": 3
+    },
+    {
+     "x": 33,
+     "w": 3
+    },
+    {
+     "x": 47,
+     "w": 2
+    }
+   ],
+   "solids": [
+    {
+     "x": 9,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 20,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 24,
+     "y": 10,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 38,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 51,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 17,
+     "y": 7,
+     "w": 3
+    },
+    {
+     "x": 42,
+     "y": 7,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 10,
+     "y": 8,
+     "item": "coin"
+    },
+    {
+     "x": 21,
+     "y": 5,
+     "item": "milk"
+    },
+    {
+     "x": 52,
+     "y": 5,
+     "item": "coins3"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 9,
+     "y": 8
+    },
+    {
+     "x": 11,
+     "y": 8
+    },
+    {
+     "x": 39,
+     "y": 8
+    }
+   ],
+   "spikes": [],
+   "lava": [
+    {
+     "x": 14,
+     "y": 12,
+     "w": 3
+    },
+    {
+     "x": 33,
+     "y": 12,
+     "w": 3
+    },
+    {
+     "x": 47,
+     "y": 12,
+     "w": 2
+    }
+   ],
+   "movers": [],
+   "fallers": [],
+   "springs": [],
+   "checkpoints": [
+    {
+     "x": 31
+    }
+   ],
+   "coins": [
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     17,
+     6
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     24,
+     9
+    ],
+    [
+     25,
+     9
+    ],
+    [
+     42,
+     6
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     51,
+     7
+    ],
+    [
+     52,
+     7
+    ],
+    [
+     58,
+     11
+    ]
+   ],
+   "hearts": [],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 7,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 12,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 27,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 29,
+     "y": 12,
+     "type": "shooter"
+    },
+    {
+     "x": 40,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 55,
+     "y": 12,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "3-2",
+   "world": 3,
+   "name": "Tuberias Goteantes",
+   "theme": "sewer",
+   "w": 68,
+   "startX": 2,
+   "goalX": 65,
+   "boss": null,
+   "hint": "Las plataformas moviles te cruzan el agua.",
+   "gaps": [
+    {
+     "x": 12,
+     "w": 4
+    },
+    {
+     "x": 26,
+     "w": 4
+    },
+    {
+     "x": 44,
+     "w": 4
+    },
+    {
+     "x": 56,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 8,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 20,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 33,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 38,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 50,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 61,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 17,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 40,
+     "y": 9,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 21,
+     "y": 5,
+     "item": "yarn"
+    },
+    {
+     "x": 34,
+     "y": 6,
+     "item": "coin"
+    },
+    {
+     "x": 51,
+     "y": 5,
+     "item": "star"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 20,
+     "y": 5
+    },
+    {
+     "x": 22,
+     "y": 5
+    },
+    {
+     "x": 50,
+     "y": 5
+    },
+    {
+     "x": 52,
+     "y": 5
+    }
+   ],
+   "spikes": [
+    {
+     "x": 30,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [
+    {
+     "x": 12,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 26,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 44,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 56,
+     "y": 12,
+     "w": 3
+    }
+   ],
+   "movers": [
+    {
+     "x": 12,
+     "y": 9,
+     "w": 3,
+     "axis": "h",
+     "range": 4,
+     "speed": 0.7
+    },
+    {
+     "x": 26,
+     "y": 9,
+     "w": 3,
+     "axis": "h",
+     "range": 4,
+     "speed": 0.8
+    },
+    {
+     "x": 45,
+     "y": 8,
+     "w": 2,
+     "axis": "v",
+     "range": 3,
+     "speed": 0.6
+    }
+   ],
+   "fallers": [],
+   "springs": [],
+   "checkpoints": [
+    {
+     "x": 34
+    }
+   ],
+   "coins": [
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     17,
+     5
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     19,
+     5
+    ],
+    [
+     21,
+     7
+    ],
+    [
+     33,
+     8
+    ],
+    [
+     34,
+     8
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     41,
+     8
+    ],
+    [
+     50,
+     7
+    ],
+    [
+     51,
+     7
+    ],
+    [
+     62,
+     8
+    ],
+    [
+     63,
+     8
+    ]
+   ],
+   "hearts": [
+    [
+     38,
+     6
+    ]
+   ],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 6,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 24,
+     "y": 12,
+     "type": "shooter"
+    },
+    {
+     "x": 33,
+     "y": 8,
+     "type": "mouse"
+    },
+    {
+     "x": 48,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 54,
+     "y": 12,
+     "type": "shooter"
+    },
+    {
+     "x": 60,
+     "y": 12,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "3-3",
+   "world": 3,
+   "name": "El Gran Caparazon",
+   "theme": "sewer",
+   "w": 72,
+   "startX": 2,
+   "goalX": 69,
+   "boss": null,
+   "hint": "Pisa el caparazon y patealo contra los enemigos.",
+   "gaps": [
+    {
+     "x": 15,
+     "w": 3
+    },
+    {
+     "x": 30,
+     "w": 4
+    },
+    {
+     "x": 42,
+     "w": 3
+    },
+    {
+     "x": 58,
+     "w": 4
+    }
+   ],
+   "solids": [
+    {
+     "x": 9,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 19,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 23,
+     "y": 10,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 35,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 47,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 52,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 63,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 13,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 38,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 55,
+     "y": 9,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 20,
+     "y": 5,
+     "item": "milk"
+    },
+    {
+     "x": 36,
+     "y": 5,
+     "item": "coin"
+    },
+    {
+     "x": 53,
+     "y": 4,
+     "item": "coins3"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 35,
+     "y": 5
+    },
+    {
+     "x": 37,
+     "y": 5
+    },
+    {
+     "x": 63,
+     "y": 5
+    },
+    {
+     "x": 65,
+     "y": 5
+    }
+   ],
+   "spikes": [
+    {
+     "x": 26,
+     "y": 11,
+     "w": 2
+    },
+    {
+     "x": 49,
+     "y": 8,
+     "w": 2
+    }
+   ],
+   "lava": [
+    {
+     "x": 15,
+     "y": 12,
+     "w": 3
+    },
+    {
+     "x": 30,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 42,
+     "y": 12,
+     "w": 3
+    },
+    {
+     "x": 58,
+     "y": 12,
+     "w": 4
+    }
+   ],
+   "movers": [
+    {
+     "x": 30,
+     "y": 9,
+     "w": 3,
+     "axis": "h",
+     "range": 4,
+     "speed": 0.8
+    },
+    {
+     "x": 42,
+     "y": 8,
+     "w": 2,
+     "axis": "v",
+     "range": 3,
+     "speed": 0.6
+    },
+    {
+     "x": 58,
+     "y": 9,
+     "w": 3,
+     "axis": "h",
+     "range": 4,
+     "speed": 0.9
+    }
+   ],
+   "fallers": [],
+   "springs": [
+    {
+     "x": 22,
+     "y": 11
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 40
+    }
+   ],
+   "coins": [
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     14,
+     5
+    ],
+    [
+     23,
+     9
+    ],
+    [
+     24,
+     9
+    ],
+    [
+     38,
+     5
+    ],
+    [
+     39,
+     5
+    ],
+    [
+     47,
+     8
+    ],
+    [
+     48,
+     8
+    ],
+    [
+     55,
+     8
+    ],
+    [
+     56,
+     8
+    ],
+    [
+     63,
+     7
+    ],
+    [
+     64,
+     7
+    ],
+    [
+     68,
+     11
+    ]
+   ],
+   "hearts": [],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 12,
+     "y": 12,
+     "type": "shell"
+    },
+    {
+     "x": 18,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 21,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 35,
+     "y": 7,
+     "type": "shooter"
+    },
+    {
+     "x": 45,
+     "y": 12,
+     "type": "shell"
+    },
+    {
+     "x": 47,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 62,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 66,
+     "y": 12,
+     "type": "shooter"
+    }
+   ]
+  },
+  {
+   "id": "3-4",
+   "world": 3,
+   "name": "La Guarida del Rey Rata",
+   "theme": "sewer",
+   "w": 26,
+   "startX": 3,
+   "goalX": null,
+   "boss": "ratking",
+   "hint": "Esquiva los quesos y pisalo cuando se acerque.",
+   "gaps": [],
+   "solids": [
+    {
+     "x": 6,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 18,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 11,
+     "y": 7,
+     "w": 4,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 2,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 21,
+     "y": 6,
+     "w": 3
+    }
+   ],
+   "qblocks": [],
+   "bricks": [],
+   "spikes": [],
+   "lava": [
+    {
+     "x": 12,
+     "y": 12,
+     "w": 2
+    }
+   ],
+   "movers": [],
+   "fallers": [],
+   "springs": [],
+   "checkpoints": [],
+   "coins": [
+    [
+     12,
+     6
+    ],
+    [
+     13,
+     6
+    ]
+   ],
+   "hearts": [],
+   "powerups": [
+    {
+     "x": 3,
+     "y": 5,
+     "type": "milk"
+    }
+   ],
+   "enemies": []
+  },
+  {
+   "id": "4-1",
+   "world": 4,
+   "name": "Primer Copo de Nieve",
+   "theme": "snow",
+   "w": 60,
+   "startX": 2,
+   "goalX": 57,
+   "boss": null,
+   "hint": "El hielo resbala! Salta con cuidado.",
+   "gaps": [
+    {
+     "x": 17,
+     "w": 3
+    },
+    {
+     "x": 38,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 9,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 24,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 31,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 47,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 52,
+     "y": 10,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 13,
+     "y": 7,
+     "w": 3
+    },
+    {
+     "x": 42,
+     "y": 7,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 10,
+     "y": 6,
+     "item": "milk"
+    },
+    {
+     "x": 32,
+     "y": 6,
+     "item": "coins3"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 25,
+     "y": 8
+    },
+    {
+     "x": 33,
+     "y": 6
+    }
+   ],
+   "spikes": [],
+   "lava": [],
+   "movers": [],
+   "fallers": [
+    {
+     "x": 19,
+     "y": 9,
+     "w": 2
+    }
+   ],
+   "springs": [],
+   "checkpoints": [
+    {
+     "x": 30
+    }
+   ],
+   "coins": [
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     13,
+     6
+    ],
+    [
+     14,
+     6
+    ],
+    [
+     24,
+     7
+    ],
+    [
+     31,
+     8
+    ],
+    [
+     42,
+     6
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     47,
+     7
+    ],
+    [
+     52,
+     9
+    ]
+   ],
+   "hearts": [],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 7,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 22,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 35,
+     "y": 12,
+     "type": "spiky"
+    },
+    {
+     "x": 50,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 54,
+     "y": 12,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "4-2",
+   "world": 4,
+   "name": "Cornisas Heladas",
+   "theme": "snow",
+   "w": 66,
+   "startX": 2,
+   "goalX": 63,
+   "boss": null,
+   "hint": "Las plataformas grises caen al pisarlas!",
+   "gaps": [
+    {
+     "x": 14,
+     "w": 3
+    },
+    {
+     "x": 28,
+     "w": 4
+    },
+    {
+     "x": 45,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 8,
+     "y": 10,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 11,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 20,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 36,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 40,
+     "y": 6,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 50,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 57,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 24,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 53,
+     "y": 5,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 12,
+     "y": 5,
+     "item": "yarn"
+    },
+    {
+     "x": 40,
+     "y": 4,
+     "item": "star"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 21,
+     "y": 6
+    },
+    {
+     "x": 22,
+     "y": 6
+    },
+    {
+     "x": 51,
+     "y": 6
+    }
+   ],
+   "spikes": [
+    {
+     "x": 33,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [],
+   "movers": [],
+   "fallers": [
+    {
+     "x": 16,
+     "y": 9,
+     "w": 2
+    },
+    {
+     "x": 30,
+     "y": 8,
+     "w": 2
+    },
+    {
+     "x": 47,
+     "y": 8,
+     "w": 2
+    }
+   ],
+   "springs": [],
+   "checkpoints": [
+    {
+     "x": 34
+    }
+   ],
+   "coins": [
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     25,
+     5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     36,
+     7
+    ],
+    [
+     40,
+     3
+    ],
+    [
+     47,
+     7
+    ],
+    [
+     50,
+     8
+    ],
+    [
+     57,
+     6
+    ],
+    [
+     60,
+     9
+    ]
+   ],
+   "hearts": [
+    [
+     40,
+     5
+    ]
+   ],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 6,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 20,
+     "y": 8,
+     "type": "spiky"
+    },
+    {
+     "x": 38,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 43,
+     "y": 12,
+     "type": "spiky"
+    },
+    {
+     "x": 55,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 60,
+     "y": 12,
+     "type": "broom"
+    }
+   ]
+  },
+  {
+   "id": "4-3",
+   "world": 4,
+   "name": "Cumbre de la Ventisca",
+   "theme": "snow",
+   "w": 72,
+   "startX": 2,
+   "goalX": 69,
+   "boss": null,
+   "hint": null,
+   "gaps": [
+    {
+     "x": 12,
+     "w": 3
+    },
+    {
+     "x": 26,
+     "w": 4
+    },
+    {
+     "x": 40,
+     "w": 4
+    },
+    {
+     "x": 55,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 8,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 16,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 19,
+     "y": 6,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 22,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 34,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 45,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 48,
+     "y": 5,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 60,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 63,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 30,
+     "y": 5,
+     "w": 3
+    },
+    {
+     "x": 37,
+     "y": 9,
+     "w": 3
+    },
+    {
+     "x": 52,
+     "y": 8,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 19,
+     "y": 4,
+     "item": "milk"
+    },
+    {
+     "x": 49,
+     "y": 3,
+     "item": "coins3"
+    },
+    {
+     "x": 63,
+     "y": 5,
+     "item": "star"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 31,
+     "y": 5
+    },
+    {
+     "x": 32,
+     "y": 5
+    },
+    {
+     "x": 50,
+     "y": 3
+    }
+   ],
+   "spikes": [
+    {
+     "x": 23,
+     "y": 8,
+     "w": 1
+    },
+    {
+     "x": 58,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [],
+   "movers": [
+    {
+     "x": 28,
+     "y": 8,
+     "w": 2,
+     "axis": "v",
+     "range": 3,
+     "speed": 0.6
+    }
+   ],
+   "fallers": [
+    {
+     "x": 14,
+     "y": 8,
+     "w": 2
+    },
+    {
+     "x": 42,
+     "y": 7,
+     "w": 2
+    },
+    {
+     "x": 57,
+     "y": 8,
+     "w": 2
+    }
+   ],
+   "springs": [
+    {
+     "x": 25,
+     "y": 11
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 36
+    }
+   ],
+   "coins": [
+    [
+     8,
+     8
+    ],
+    [
+     16,
+     7
+    ],
+    [
+     19,
+     5
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     28,
+     6
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     34,
+     6
+    ],
+    [
+     37,
+     8
+    ],
+    [
+     42,
+     6
+    ],
+    [
+     48,
+     4
+    ],
+    [
+     52,
+     7
+    ],
+    [
+     60,
+     8
+    ],
+    [
+     63,
+     6
+    ],
+    [
+     66,
+     9
+    ]
+   ],
+   "hearts": [],
+   "powerups": [],
+   "enemies": [
+    {
+     "x": 6,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 16,
+     "y": 7,
+     "type": "spiky"
+    },
+    {
+     "x": 22,
+     "y": 12,
+     "type": "fly"
+    },
+    {
+     "x": 34,
+     "y": 6,
+     "type": "spiky"
+    },
+    {
+     "x": 46,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 52,
+     "y": 12,
+     "type": "fly"
+    },
+    {
+     "x": 60,
+     "y": 8,
+     "type": "spiky"
+    },
+    {
+     "x": 65,
+     "y": 12,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "4-4",
+   "world": 4,
+   "name": "Guarida de Copo",
+   "theme": "snow",
+   "w": 26,
+   "startX": 3,
+   "goalX": null,
+   "boss": "copo",
+   "hint": "Copo lanza bolas de nieve y embiste! Pisalo cuando se aturda.",
+   "gaps": [],
+   "solids": [
+    {
+     "x": 6,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 18,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 11,
+     "y": 7,
+     "w": 4
+    }
+   ],
+   "qblocks": [],
+   "bricks": [],
+   "spikes": [],
+   "lava": [],
+   "movers": [],
+   "fallers": [],
+   "springs": [],
+   "checkpoints": [],
+   "coins": [
+    [
+     6,
+     8
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     13,
+     6
+    ]
+   ],
+   "hearts": [],
+   "powerups": [
+    {
+     "x": 12,
+     "y": 6,
+     "type": "milk"
+    }
+   ],
+   "enemies": []
+  },
+  {
+   "id": "5-1",
+   "world": 5,
+   "name": "Puente de Sombra",
+   "theme": "castle",
+   "w": 74,
+   "startX": 2,
+   "goalX": 71,
+   "boss": null,
+   "hint": "La lava quema. Usa las plataformas para cruzar.",
+   "gaps": [
+    {
+     "x": 12,
+     "w": 3
+    },
+    {
+     "x": 26,
+     "w": 3
+    },
+    {
+     "x": 40,
+     "w": 4
+    },
+    {
+     "x": 55,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 7,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 17,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 21,
+     "y": 10,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 33,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 46,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 50,
+     "y": 10,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 62,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 66,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 29,
+     "y": 7,
+     "w": 3
+    },
+    {
+     "x": 58,
+     "y": 7,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 8,
+     "y": 6,
+     "item": "milk"
+    },
+    {
+     "x": 34,
+     "y": 6,
+     "item": "coins3"
+    },
+    {
+     "x": 67,
+     "y": 4,
+     "item": "star"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 18,
+     "y": 5
+    },
+    {
+     "x": 19,
+     "y": 5
+    },
+    {
+     "x": 47,
+     "y": 5,
+     "item": "coin"
+    }
+   ],
+   "spikes": [
+    {
+     "x": 36,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [
+    {
+     "x": 12,
+     "y": 12,
+     "w": 3
+    },
+    {
+     "x": 26,
+     "y": 12,
+     "w": 3
+    },
+    {
+     "x": 40,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 55,
+     "y": 12,
+     "w": 3
+    }
+   ],
+   "movers": [
+    {
+     "x": 41,
+     "y": 9,
+     "w": 2,
+     "axis": "h",
+     "range": 4,
+     "speed": 0.7
+    }
+   ],
+   "springs": [
+    {
+     "x": 24,
+     "y": 11
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 38
+    }
+   ],
+   "coins": [
+    [
+     8,
+     5
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     22,
+     9
+    ],
+    [
+     27,
+     8
+    ],
+    [
+     28,
+     8
+    ],
+    [
+     34,
+     5
+    ],
+    [
+     41,
+     8
+    ],
+    [
+     42,
+     8
+    ],
+    [
+     51,
+     9
+    ],
+    [
+     56,
+     8
+    ],
+    [
+     57,
+     8
+    ],
+    [
+     67,
+     3
+    ]
+   ],
+   "hearts": [],
+   "enemies": [
+    {
+     "x": 6,
+     "y": 12,
+     "type": "mouse"
+    },
+    {
+     "x": 21,
+     "y": 9,
+     "type": "shooter"
+    },
+    {
+     "x": 33,
+     "y": 8,
+     "type": "spiky"
+    },
+    {
+     "x": 50,
+     "y": 9,
+     "type": "shell"
+    },
+    {
+     "x": 63,
+     "y": 8,
+     "type": "mouse"
+    },
+    {
+     "x": 69,
+     "y": 12,
+     "type": "spiky"
+    }
+   ]
+  },
+  {
+   "id": "5-2",
+   "world": 5,
+   "name": "Torre de Ceniza",
+   "theme": "castle",
+   "w": 78,
+   "startX": 2,
+   "goalX": 75,
+   "boss": null,
+   "hint": null,
+   "gaps": [
+    {
+     "x": 10,
+     "w": 4
+    },
+    {
+     "x": 24,
+     "w": 3
+    },
+    {
+     "x": 38,
+     "w": 4
+    },
+    {
+     "x": 52,
+     "w": 4
+    },
+    {
+     "x": 64,
+     "w": 3
+    }
+   ],
+   "solids": [
+    {
+     "x": 6,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 16,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 20,
+     "y": 6,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 30,
+     "y": 8,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 44,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 48,
+     "y": 7,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 58,
+     "y": 9,
+     "w": 3,
+     "h": 1
+    },
+    {
+     "x": 68,
+     "y": 8,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 71,
+     "y": 10,
+     "w": 3,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 13,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 34,
+     "y": 6,
+     "w": 3
+    },
+    {
+     "x": 61,
+     "y": 6,
+     "w": 3
+    }
+   ],
+   "qblocks": [
+    {
+     "x": 21,
+     "y": 4,
+     "item": "yarn"
+    },
+    {
+     "x": 35,
+     "y": 4,
+     "item": "coins3"
+    },
+    {
+     "x": 59,
+     "y": 6,
+     "item": "milk"
+    }
+   ],
+   "bricks": [
+    {
+     "x": 30,
+     "y": 6
+    },
+    {
+     "x": 31,
+     "y": 6
+    },
+    {
+     "x": 32,
+     "y": 6
+    },
+    {
+     "x": 48,
+     "y": 5,
+     "item": "coin"
+    }
+   ],
+   "spikes": [
+    {
+     "x": 17,
+     "y": 8,
+     "w": 2
+    },
+    {
+     "x": 45,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [
+    {
+     "x": 10,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 24,
+     "y": 12,
+     "w": 3
+    },
+    {
+     "x": 38,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 52,
+     "y": 12,
+     "w": 4
+    },
+    {
+     "x": 64,
+     "y": 12,
+     "w": 3
+    }
+   ],
+   "movers": [
+    {
+     "x": 11,
+     "y": 9,
+     "w": 2,
+     "axis": "h",
+     "range": 4,
+     "speed": 0.8
+    },
+    {
+     "x": 53,
+     "y": 10,
+     "w": 2,
+     "axis": "v",
+     "range": 3,
+     "speed": 0.7
+    }
+   ],
+   "fallers": [
+    {
+     "x": 39,
+     "y": 9,
+     "w": 2
+    },
+    {
+     "x": 42,
+     "y": 9,
+     "w": 2
+    }
+   ],
+   "springs": [
+    {
+     "x": 26,
+     "y": 11
+    },
+    {
+     "x": 67,
+     "y": 11
+    }
+   ],
+   "checkpoints": [
+    {
+     "x": 40
+    }
+   ],
+   "coins": [
+    [
+     7,
+     7
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     14,
+     5
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     25,
+     8
+    ],
+    [
+     26,
+     8
+    ],
+    [
+     35,
+     3
+    ],
+    [
+     39,
+     8
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     48,
+     4
+    ],
+    [
+     53,
+     8
+    ],
+    [
+     54,
+     8
+    ],
+    [
+     59,
+     5
+    ],
+    [
+     65,
+     8
+    ],
+    [
+     66,
+     8
+    ],
+    [
+     72,
+     9
+    ]
+   ],
+   "hearts": [
+    [
+     35,
+     2
+    ]
+   ],
+   "enemies": [
+    {
+     "x": 6,
+     "y": 7,
+     "type": "shooter"
+    },
+    {
+     "x": 16,
+     "y": 8,
+     "type": "spiky"
+    },
+    {
+     "x": 30,
+     "y": 7,
+     "type": "shell"
+    },
+    {
+     "x": 44,
+     "y": 8,
+     "type": "fly"
+    },
+    {
+     "x": 58,
+     "y": 8,
+     "type": "shooter"
+    },
+    {
+     "x": 68,
+     "y": 7,
+     "type": "spiky"
+    },
+    {
+     "x": 71,
+     "y": 9,
+     "type": "mouse"
+    }
+   ]
+  },
+  {
+   "id": "5-3",
+   "world": 5,
+   "name": "El Despertar de Vale",
+   "theme": "castle",
+   "w": 26,
+   "startX": 2,
+   "goalX": null,
+   "boss": "vale",
+   "hint": "Vale esta forzada. Esquiva sus proyectiles y despiertala.",
+   "gaps": [],
+   "solids": [
+    {
+     "x": 5,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 19,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 11,
+     "y": 7,
+     "w": 4,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 8,
+     "y": 10,
+     "w": 2
+    },
+    {
+     "x": 16,
+     "y": 10,
+     "w": 2
+    }
+   ],
+   "spikes": [
+    {
+     "x": 12,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [],
+   "coins": [
+    [
+     6,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     13,
+     6
+    ]
+   ],
+   "hearts": [],
+   "enemies": []
+  },
+  {
+   "id": "5-4",
+   "world": 5,
+   "name": "El Rey Rata",
+   "theme": "castle",
+   "w": 28,
+   "startX": 2,
+   "goalX": null,
+   "boss": "ratking",
+   "hint": "El Rey Rata robo y quemo tus cartas. Liberalo a Vale. Cinco golpes.",
+   "gaps": [],
+   "solids": [
+    {
+     "x": 4,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 22,
+     "y": 9,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "w": 4,
+     "h": 1
+    }
+   ],
+   "oneway": [
+    {
+     "x": 7,
+     "y": 8,
+     "w": 2
+    },
+    {
+     "x": 19,
+     "y": 8,
+     "w": 2
+    }
+   ],
+   "spikes": [
+    {
+     "x": 13,
+     "y": 11,
+     "w": 2
+    }
+   ],
+   "lava": [
+    {
+     "x": 9,
+     "y": 12,
+     "w": 2
+    },
+    {
+     "x": 17,
+     "y": 12,
+     "w": 2
+    }
+   ],
+   "coins": [
+    [
+     5,
+     8
+    ],
+    [
+     23,
+     8
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     14,
+     5
+    ]
+   ],
+   "hearts": [],
+   "enemies": []
+  }
+ ],
+ "review": {
+  "summary": "Revise los 20 niveles contra el contrato. No hay ids invalidos (enemigos, items, jefes, temas todos validos) ni jefes mal ubicados (todos en X-4/5-3/5-4), y la curva de dificultad y la introduccion escalonada de mecanicas por mundo estan bien (mouse->broom 1-3, fly 2-1, shooter 3-1, shell 3-3, spiky 4-1; springs/yarn en M2, movers en M3, fallers en M4, lava combinada en M5). Los huecos son todos saltables (W1 sin doble salto max w=4: cumple; W2+ max w=4 << 7: cumple). El problema mas importante y sistemico es una INCONSISTENCIA de convencion en la coordenada y de enemigos: los de suelo usan y=12 (la fila superior del suelo, como dice el esquema), pero TODOS los enemigos elevados usan y = fila_plataforma - 1 (la celda vacia encima), de modo que las dos referencias no coinciden y el programador debe normalizar una sola regla o los enemigos elevados flotaran o se hundiran una fila. Lo demas son detalles puntuales: 2 ladrillos incrustados dentro de bloques solidos, 2-3 walkers parados sobre huecos, un v-mover que baja hasta la fila 13, spikes-en-plataforma que dependen de la convencion de celda, y 5 niveles con 15-17 monedas (tope 14). Total ~16 issues accionables.",
+  "issues": [
+   {
+    "level": "GLOBAL (3-2,3-3,4-2,4-3,5-1,5-2 y todos los elevados)",
+    "severity": "alta",
+    "problem": "Inconsistencia de convencion en enemy.y. El esquema dice 'y=fila sobre cuya parte superior se para (suelo=12)'. Los enemigos de suelo usan y=12 (fila superior del suelo), pero TODOS los enemigos elevados usan y = (fila_de_la_plataforma - 1), es decir la celda vacia encima de la superficie, no la fila de la superficie. Ejemplos: 3-2 mouse x33 y8 sobre solid y9; 3-3 shooter x35 y7 sobre solid y8; 4-2 spiky x20 y8 sobre solid y9; 4-3 spiky x16 y7, x34 y6, x60 y8; 5-1 shooter x21 y9, spiky x33 y8, shell x50 y9, mouse x63 y8; 5-2 shooter x6 y7, spiky x16 y8, shell x30 y7, shooter x58 y8, spiky x68 y7, mouse x71 y9. Las dos referencias no coinciden (suelo apunta a la fila-superficie 12; elevados apuntan a la celda de encima).",
+    "fix": "Definir UNA sola regla en el cargador y reautorizar. Opcion A (recomendada, coherente con el esquema): enemy.y = fila de la superficie sobre la que se para; entonces los enemigos de suelo quedan y=12 y los elevados deben usar y = solid.y (no solid.y-1). Opcion B: enemy.y = celda que ocupa el enemigo; entonces los de suelo deben pasar a y=11 y los elevados ya estan bien. Elegir A o B y corregir todos los enemigos al criterio elegido; documentarlo junto al esquema."
+   },
+   {
+    "level": "1-2",
+    "severity": "alta",
+    "problem": "El ladrillo {x:25,y:9} esta dentro del bloque solido {x:23,y:9,w:3,h:1} (el solido cubre columnas 23,24,25 en la fila 9). El ladrillo y el solido ocupan la misma celda 25,9.",
+    "fix": "Mover el ladrillo a una celda libre (p.ej. y:7 sobre la plataforma, como sus parejas 12,7 y 14,7) o reducir el ancho del solido para que no toque la columna 25."
+   },
+   {
+    "level": "4-1",
+    "severity": "alta",
+    "problem": "El ladrillo {x:25,y:8} esta dentro del bloque solido {x:24,y:8,w:2,h:1} (cubre columnas 24,25 en fila 8). Misma celda 25,8 ocupada por ambos.",
+    "fix": "Mover el ladrillo a otra columna/fila libre o acortar el solido a w:1 (solo columna 24)."
+   },
+   {
+    "level": "2-3",
+    "severity": "media",
+    "problem": "Enemigos caminantes (no fly) colocados sobre huecos: broom x14 (hueco x12 w3 cubre 12-14) y mouse x64 (hueco x62 w4 cubre 62-65). Caeran al vacio al inicio del nivel.",
+    "fix": "Reubicar broom fuera del hueco (p.ej. x16) y mouse a suelo solido (p.ej. x60 o x67)."
+   },
+   {
+    "level": "1-2",
+    "severity": "media",
+    "problem": "mouse x36 colocado sobre el hueco {x:34,w:3} (cubre 34-36); el caminante cae al vacio.",
+    "fix": "Mover el mouse a x37 o mas alla, sobre suelo solido."
+   },
+   {
+    "level": "5-2",
+    "severity": "baja",
+    "problem": "Plataforma movil vertical {x:53,y:10,axis:v,range:3} recorre las filas 10..13, hundiendose en las filas de suelo/lava (12-13). Cruza el hueco/lava x52 w4 pero el rango la mete dentro del terreno.",
+    "fix": "Reducir range a 2 (recorre 10..12) o subir y de inicio a 9, para que no baje por debajo de la fila 11."
+   },
+   {
+    "level": "1-3",
+    "severity": "baja",
+    "problem": "Curva: es el ultimo nivel de plataformeo del mundo tutorial y ya acumula spikes (primera aparicion de pinchos), broom, item star y 4 huecos (uno w=4, el maximo permitido sin doble salto). Es saltable y valido, pero algo cargado para M1.",
+    "fix": "Opcional para suavizar el tutorial: reducir el hueco w=4 (x40) a w=3, o quitar uno de los dos tramos de spikes. No es bloqueante."
+   },
+   {
+    "level": "1-2",
+    "severity": "baja",
+    "problem": "15 monedas (el contrato pide 6..14).",
+    "fix": "Quitar 1 moneda para quedar en <=14."
+   },
+   {
+    "level": "1-3",
+    "severity": "baja",
+    "problem": "17 monedas (tope 14).",
+    "fix": "Quitar 3 monedas."
+   },
+   {
+    "level": "2-3",
+    "severity": "baja",
+    "problem": "16 monedas (tope 14).",
+    "fix": "Quitar 2 monedas."
+   },
+   {
+    "level": "3-3",
+    "severity": "baja",
+    "problem": "16 monedas (tope 14).",
+    "fix": "Quitar 2 monedas."
+   },
+   {
+    "level": "5-2",
+    "severity": "baja",
+    "problem": "16 monedas (tope 14).",
+    "fix": "Quitar 2 monedas."
+   },
+   {
+    "level": "3-3 / 4-3 / 5-2",
+    "severity": "baja",
+    "problem": "Spikes sobre plataforma dependen de la convencion de celda: 3-3 spike x49-50 y8 sobre solid x47 w3 y9; 4-3 spike x23 y8 sobre solid x22 w2 y9; 5-2 spike x17-18 y8 sobre solid x16 w3 y9. Estan colocados como celda-encima-de-la-superficie (spike.y = solid.y-1), que SI es coherente con los spikes de suelo (y=11). Solo confirmar que el cargador trate spikes con la misma convencion 'celda ocupada' y no con la de superficie.",
+    "fix": "Asegurar que el render/colision de spikes use la convencion 'celda ocupada' (suelo=11, plataforma=solid.y-1). Ya estan consistentes entre si; el riesgo es solo si el codigo mezcla esta convencion con la de enemigos (ver issue GLOBAL)."
+   },
+   {
+    "level": "2-2 / 2-3 / 5-2",
+    "severity": "baja",
+    "problem": "Coleccionables muy altos: 2-2 heart (24,1), 2-3 coin (18,2), 5-2 heart (35,2). Verificar alcanzabilidad. 2-2 heart es alcanzable (ladrillos en fila 2 cols 24-26 para apoyarse + doble salto). 2-3 coin y 5-2 heart conviene confirmarlos en juego.",
+    "fix": "Probar en runtime que con doble salto (y/o resorte) se alcanzan; si no, bajar una fila o anadir apoyo (oneway/ladrillo) debajo."
+   },
+   {
+    "level": "3-1",
+    "severity": "baja",
+    "problem": "Usa lava (tile 8) en M3 como 'agua', lo cual el contrato permite ('usar solo M5 o M3 agua'). No es un error; solo confirmar que el tematizado sewer renderice el tile 8 como agua/lluvia y no como lava roja para coherencia narrativa con el hint ('el agua hace dano').",
+    "fix": "Reutilizar tile 8 con variante visual de agua en tema sewer. Sin cambios de datos."
+   },
+   {
+    "level": "5-4",
+    "severity": "baja",
+    "problem": "El hint dice 'Cinco golpes' y 'Liberalo a Vale', narrativa coherente con ratking como jefe final. Verificar que el motor de jefe ratking en 5-4 use el contador de 5 golpes (distinto del 3-4 donde 'aparece y escapa'). Solo es nota de implementacion, no un error de datos.",
+    "fix": "Parametrizar el comportamiento del jefe ratking por nivel: 3-4 = aparece y escapa (no derrotable), 5-4 = derrotable con 5 golpes."
+   }
+  ]
+ }
+}

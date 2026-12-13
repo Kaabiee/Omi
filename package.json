@@ -1,0 +1,16 @@
+{
+  "name": "omi-game",
+  "version": "19.0.0",
+  "private": true,
+  "description": "Omi: juego de plataformas estilo Mario. El gato Omi busca a su hermana Vale en su castillo, con Nikky de aliada.",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "pnpm": ">=8"
+  },
+  "scripts": {
+    "start": "pnpm dlx serve .",
+    "serve": "pnpm dlx serve .",
+    "test": "node --test \"test/*.test.js\"",
+    "preinstall": "node -e \"if(process.env.npm_execpath && process.env.npm_execpath.includes('npm')){console.error('\\n  Usa pnpm, NO npm.  ->  pnpm install / pnpm start\\n');process.exit(1)}\""
+  }
+}

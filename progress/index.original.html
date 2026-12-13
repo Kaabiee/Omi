@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Omi - La aventura de los gatos</title>
+<style>
+  :root { --bg:#0c0a14; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body {
+    height:100%;
+    background:radial-gradient(circle at 50% 30%, #1a1530, #0c0a14 70%);
+    color:#fff;
+    font-family: "Courier New", monospace;
+    overflow:hidden;
+    -webkit-user-select:none; user-select:none;
+    touch-action:none;
+  }
+  /* El juego ocupa toda la pantalla, conservando la proporcion 256:224 */
+  #wrap {
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #game {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background:#000;
+    width:  min(100vw, calc(100vh * 256 / 224));
+    height: min(100vh, calc(100vw * 224 / 256));
+  }
+  /* Boton de pantalla completa (esquina superior derecha) */
+  #fsBtn {
+    position:fixed; top:8px; right:8px; z-index:10;
+    width:34px; height:34px; line-height:1;
+    border-radius:6px; border:2px solid #4a4070;
+    background:rgba(28,24,48,0.65); color:#cbb8ff;
+    font-size:18px; cursor:pointer;
+  }
+  #fsBtn:active { background:#332a55; }
+  #hint {
+    position:fixed; left:50%; bottom:6px; transform:translateX(-50%);
+    font-size:12px; color:#8a82b0; letter-spacing:1px; text-align:center;
+    background:rgba(12,10,20,0.5); padding:3px 10px; border-radius:6px;
+    pointer-events:none; max-width:96vw;
+  }
+  #hint b { color:#c8b8ff; }
+  /* Controles tactiles superpuestos sobre el juego */
+  #touch {
+    display:none; position:fixed; left:0; right:0; bottom:12px;
+    justify-content:space-between; padding:0 18px; pointer-events:none;
+  }
+  #touch .pad { display:flex; gap:14px; pointer-events:auto; }
+  #touch button {
+    width:64px; height:64px; border-radius:50%;
+    border:3px solid #4a4070; background:rgba(28,24,48,0.55); color:#cbb8ff;
+    font-size:24px; font-weight:bold; touch-action:none;
+  }
+  #touch button:active { background:#332a55; }
+  @media (pointer:coarse) {
+    #touch { display:flex; }
+    #hint { display:none; }   /* en tactil estorba; los controles ya estan en pantalla */
+  }
+</style>
+</head>
+<body>
+<button id="fsBtn" title="Pantalla completa (F)">&#9974;</button>
+<div id="wrap">
+  <canvas id="game" width="768" height="672"></canvas>
+  <div id="hint">
+    Mover: <b>&larr; &rarr;</b> / <b>A D</b> &nbsp;·&nbsp; Saltar: <b>Espacio</b> / <b>&uarr;</b> &nbsp;·&nbsp;
+    Avanzar: <b>Enter</b> &nbsp;·&nbsp; Pausa: <b>P</b> &nbsp;·&nbsp; Silencio: <b>M</b> &nbsp;·&nbsp; Pantalla: <b>F</b>
+  </div>
+  <div id="touch">
+    <div class="pad">
+      <button id="bL">&larr;</button>
+      <button id="bR">&rarr;</button>
+    </div>
+    <div class="pad">
+      <button id="bJ">&uarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================================
+   OMI - Juego de plataformas estilo Mario Bros
+   Historia: Omi (gato gris gordito) busca a su hermana Vale (gata delgada)
+   en su castillo. A mitad de camino, Nikky (perrita, hermanastra adoptada)
+   se une como aliada y le da el doble salto. Jefe final: Vale.
+   Todo en un solo archivo. Sin imagenes externas. Sin npm. (pnpm).
+   ========================================================================= */
+
+/* ---------------------- 1. CONFIG / CONSTANTES ------------------------- */
+const VIEW_W = 256, VIEW_H = 224, SCALE = 3;
+const TILE = 16;
+const GRAVITY = 0.45, MAX_FALL = 8;
+const RUN_ACCEL = 0.55, FRICTION = 0.5, MAX_RUN = 2.4;
+const JUMP_V = 7.3, DOUBLE_JUMP_V = 6.4;
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+ctx.imageSmoothingEnabled = false;
+
+const clamp = (v,a,b) => v < a ? a : (v > b ? b : v);
+
+/* ---------------------- 2. ENTRADA (TECLADO + TACTIL) ------------------ */
+const keys = {};          // teclas mantenidas
+const justPressed = {};   // flanco de pulsacion (se consume)
+
+function setKey(action, down) {
+  if (down) {
+    if (!keys[action]) justPressed[action] = true;
+    keys[action] = true;
+  } else {
+    keys[action] = false;
+  }
+}
+const KEYMAP = {
+  ArrowLeft:"left", a:"left", A:"left",
+  ArrowRight:"right", d:"right", D:"right",
+  " ":"jump", ArrowUp:"jump", w:"jump", W:"jump",
+  Enter:"enter",
+  p:"pause", P:"pause",
+  m:"mute", M:"mute"
+};
+window.addEventListener("keydown", e => {
+  const act = KEYMAP[e.key];
+  if (act) {
+    e.preventDefault();
+    initAudio();
+    setKey(act, true);
+  }
+});
+window.addEventListener("keyup", e => {
+  const act = KEYMAP[e.key];
+  if (act) { e.preventDefault(); setKey(act, false); }
+});
+// Botones tactiles
+function bindTouch(id, action) {
+  const el = document.getElementById(id);
+  const on = e => { e.preventDefault(); initAudio(); setKey(action, true); };
+  const off = e => { e.preventDefault(); setKey(action, false); };
+  el.addEventListener("touchstart", on, {passive:false});
+  el.addEventListener("touchend", off, {passive:false});
+  el.addEventListener("mousedown", on);
+  el.addEventListener("mouseup", off);
+  el.addEventListener("mouseleave", off);
+}
+bindTouch("bL","left"); bindTouch("bR","right"); bindTouch("bJ","jump");
+// tocar el canvas tambien avanza dialogos / arranca
+canvas.addEventListener("pointerdown", e => { e.preventDefault(); initAudio(); setKey("enter", true); setTimeout(()=>keys.enter=false,30); });
+
+/* ---- Pantalla completa (debe llamarse dentro de un gesto del usuario) ---- */
+function toggleFullscreen(){
+  const el = document.documentElement;
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (!fsEl){
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) req.call(el);
+  } else {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) exit.call(document);
+  }
+}
+window.addEventListener("keydown", e => {
+  if (e.key === "f" || e.key === "F"){ e.preventDefault(); toggleFullscreen(); }
+});
+const fsBtn = document.getElementById("fsBtn");
+fsBtn.addEventListener("click", () => { initAudio(); toggleFullscreen(); });
+function syncFsBtn(){
+  const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  fsBtn.title = on ? "Salir de pantalla completa (F)" : "Pantalla completa (F)";
+}
+document.addEventListener("fullscreenchange", syncFsBtn);
+document.addEventListener("webkitfullscreenchange", syncFsBtn);
+
+/* ---------------------- 3. SISTEMA DE SPRITES PIXEL-ART ---------------- */
+function makeCanvas(w,h){ const c = document.createElement("canvas"); c.width=w; c.height=h; return c; }
+
+// Sprite por matriz de caracteres + paleta
+function makeSprite(grid, palette){
+  const h = grid.length;
+  let w = 0; for (const row of grid) w = Math.max(w, row.length);
+  const c = makeCanvas(w,h);
+  const x = c.getContext("2d");
+  for (let r=0; r<h; r++){
+    const row = grid[r];
+    for (let col=0; col<row.length; col++){
+      const color = palette[row[col]];
+      if (color){ x.fillStyle = color; x.fillRect(col, r, 1, 1); }
+    }
+  }
+  return { canvas:c, w, h };
+}
+// Sprite procedural (dibujo con primitivas)
+function proc(w,h,draw){ const c = makeCanvas(w,h); const x = c.getContext("2d"); draw(x); return { canvas:c, w, h }; }
+
+function drawSprite(s, x, y, flip){
+  if (flip){
+    ctx.save();
+    ctx.translate(Math.round(x)+s.w, Math.round(y));
+    ctx.scale(-1,1);
+    ctx.drawImage(s.canvas, 0, 0);
+    ctx.restore();
+  } else {
+    ctx.drawImage(s.canvas, Math.round(x), Math.round(y));
+  }
+}
+
+/* ---- Paletas ---- */
+const PAL_OMI  = {".":null,"d":"#26262c","D":"#4a4a55","L":"#8b8b97","P":"#e88aa0","W":"#ffffff","B":"#101014"};
+const PAL_VALE = {".":null,"g":"#9aa0b4","G":"#cfd4e6","P":"#e88aa0","W":"#ffffff","B":"#101014","Y":"#ffd34d"};
+const PAL_NIK  = {".":null,"N":"#f6f6f0","n":"#cfcfc4","O":"#e8893a","P":"#e88aa0","B":"#101014"};
+
+/* ---- Omi: gato gris oscuro, gordito y panzon ---- */
+const OMI_IDLE = makeSprite([
+  "...dd......dd...",
+  "..dPPd....dPPd..",
+  "..DDDDDDDDDDDD..",
+  "..DDDDDDDDDDDD..",
+  "..DDWBDDDDWBDD..",
+  "..DDDDDDDDDDDD..",
+  "..DDDDLPPLDDDD..",
+  "..DDDDLLLLDDDD..",
+  ".DDDDDDDDDDDDDD.",
+  ".DDDDLLLLLLDDDD.",
+  ".DDDLLLLLLLLDDD.",
+  ".DDDLLLLLLLLDDD.",
+  ".DDDDLLLLLLDDDD.",
+  ".DDDDDDDDDDDDDD.",
+  "..DDDD....DDDD..",
+  "..dddd....dddd.."
+], PAL_OMI);
+const OMI_WALK = makeSprite([
+  "...dd......dd...",
+  "..dPPd....dPPd..",
+  "..DDDDDDDDDDDD..",
+  "..DDDDDDDDDDDD..",
+  "..DDWBDDDDWBDD..",
+  "..DDDDDDDDDDDD..",
+  "..DDDDLPPLDDDD..",
+  "..DDDDLLLLDDDD..",
+  ".DDDDDDDDDDDDDD.",
+  ".DDDDLLLLLLDDDD.",
+  ".DDDLLLLLLLLDDD.",
+  ".DDDLLLLLLLLDDD.",
+  ".DDDDLLLLLLDDDD.",
+  ".DDDDDDDDDDDDDD.",
+  ".DDDD......DDDD.",
+  "..dd........dd.."
+], PAL_OMI);
+
+/* ---- Vale: gata gris clara, delgada, coronita ---- */
+const VALE_SP = makeSprite([
+  "...gg....gg.....",
+  "..gGGg..gGGg....",
+  "...gGGGGGGGGg...",
+  "...gYYYYYYYYg...",
+  "...gGWBGGWBGg...",
+  "...gGGGGGGGGg...",
+  "...gGGGPPGGGg...",
+  "...gGGGGGGGGg...",
+  ".....gGGGGg.....",
+  ".....gGGGGg.....",
+  ".....gGGGGg.....",
+  ".....gGGGGg.....",
+  ".....gGGGGg.....",
+  ".....gGGGGg.....",
+  ".....gg..gg.....",
+  ".....gg..gg....."
+], PAL_VALE);
+
+/* ---- Nikky: perrita blanca con manchas naranjas ---- */
+const NIK_SP = makeSprite([
+  "...NNNNNNNN.....",
+  "..ONNNNNNNNO....",
+  "..ONNNNNNNNO....",
+  "..ONBNNNNBNO....",
+  "..ONNNNNNNNO....",
+  "..ONNNPPNNNO....",
+  "..ONNNNNNNNO....",
+  "...NNNNNNNN.....",
+  "..NNNNNNNNNN....",
+  "..NNOONNNNNN....",
+  "..NNOONNNOON....",
+  "..NNNNNNNOON....",
+  "..NNNNNNNNNN....",
+  "..NNNNNNNNNN....",
+  "...NN..NN.......",
+  "...nn..nn......."
+], PAL_NIK);
+
+/* ---- Enemigos / items / meta (procedurales) ---- */
+const MOUSE = proc(14,9, x=>{
+  x.fillStyle="#9a8f86";
+  x.fillRect(4,1,6,1); x.fillRect(2,2,11,5); x.fillRect(3,7,9,1);
+  x.fillStyle="#b89f96"; x.fillRect(9,0,4,3);            // oreja
+  x.fillStyle="#e88aa0"; x.fillRect(0,4,3,1); x.fillRect(12,4,1,1); // cola y nariz
+  x.fillStyle="#101014"; x.fillRect(10,3,1,1);           // ojo
+  x.fillStyle="#6e655d"; x.fillRect(4,8,2,1); x.fillRect(8,8,2,1);  // patas
+});
+const BROOM = proc(12,16, x=>{
+  x.fillStyle="#8a5a2b"; x.fillRect(5,0,2,11);           // mango
+  x.fillStyle="#101014"; x.fillRect(4,4,1,1); x.fillRect(7,4,1,1); // ojos enojados
+  x.fillStyle="#d8b24a"; x.fillRect(2,11,8,2);           // banda
+  x.fillStyle="#c8a24a"; for(let i=0;i<8;i++) x.fillRect(2+i,13,1,3); // cerdas
+  x.fillStyle="#a8842a"; x.fillRect(3,13,1,3); x.fillRect(6,13,1,3); x.fillRect(9,13,1,3);
+});
+const DOOR = proc(16,32, x=>{
+  x.fillStyle="#3a2410"; x.fillRect(4,0,8,3);
+  x.fillStyle="#5b3a1a"; x.fillRect(1,3,14,29);
+  x.fillStyle="#7a4f25"; x.fillRect(3,6,10,26);
+  x.fillStyle="#6a4520"; x.fillRect(5,6,1,26); x.fillRect(10,6,1,26);
+  x.fillStyle="#d8b24a"; x.fillRect(11,18,2,2);
+});
+const HEART = proc(8,7, x=>{
+  x.fillStyle="#e84a5a";
+  x.fillRect(1,0,2,1); x.fillRect(5,0,2,1);
+  x.fillRect(0,1,8,2); x.fillRect(1,3,6,1); x.fillRect(2,4,4,1); x.fillRect(3,5,2,1);
+  x.fillStyle="#ff9aa8"; x.fillRect(1,1,1,1);
+});
+// Pollito: representa las VIDAS y tambien aparece como objeto que regenera vida
+const CHICK = proc(9,9, x=>{
+  const Y="#ffd23a", Yd="#f2b81f", O="#f0892a", B="#101014";
+  x.fillStyle=Y;
+  x.fillRect(3,0,2,1);            // copete
+  x.fillRect(2,1,4,1);
+  x.fillRect(1,2,6,1);
+  x.fillRect(1,3,6,2);            // cuerpo
+  x.fillRect(1,5,6,1);
+  x.fillRect(2,6,4,1);            // base
+  x.fillStyle=Yd; x.fillRect(2,3,2,2);   // ala
+  x.fillStyle=O;  x.fillRect(7,3,2,2);   // pico
+  x.fillStyle=B;  x.fillRect(5,3,1,1);   // ojo
+  x.fillStyle=O;  x.fillRect(2,7,1,2); x.fillRect(4,7,1,2); // patitas
+});
+const FISH = proc(12,8, x=>{
+  x.fillStyle="#f8c25a"; x.fillRect(8,1,4,6);            // cola
+  x.fillStyle="#f0a23a"; x.fillRect(2,2,7,4); x.fillRect(3,1,5,1); x.fillRect(3,6,5,1); x.fillRect(1,3,1,2);
+  x.fillStyle="#101014"; x.fillRect(3,3,1,1);            // ojo
+});
+const YARN = proc(8,8, x=>{
+  x.fillStyle="#e85a8a"; x.fillRect(2,1,4,6); x.fillRect(1,2,6,4);
+  x.fillStyle="#ff9ac0"; x.fillRect(2,2,2,2);
+});
+
+/* ---------------------- 4. AUDIO (WEB AUDIO) --------------------------- */
+let actx=null, master=null, muted=false;
+function initAudio(){
+  if (actx) { if (actx.state === "suspended") actx.resume(); return; }
+  try {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    master = actx.createGain(); master.gain.value = 0.16; master.connect(actx.destination);
+  } catch(e){ actx = null; }
+}
+function tone(freq, dur, type="square", vol=1, when=0){
+  if (!actx || muted) return;
+  const t = actx.currentTime + when;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t+dur+0.03);
+}
+const sfxJump   = () => { tone(440,0.10,"square",0.5); tone(660,0.10,"square",0.4,0.05); };
+const sfxDouble = () => { tone(700,0.10,"square",0.5); tone(980,0.10,"square",0.4,0.05); };
+const sfxCoin   = () => { tone(988,0.07,"square",0.5); tone(1319,0.10,"square",0.4,0.06); };
+const sfxStomp  = () => { tone(180,0.12,"square",0.5); tone(90,0.14,"square",0.4,0.04); };
+const sfxHurt   = () => { tone(160,0.30,"sawtooth",0.5); tone(110,0.30,"sawtooth",0.4,0.05); };
+const sfxPower  = () => { [440,587,740,988,1319].forEach((f,i)=>tone(f,0.12,"square",0.4,i*0.08)); };
+const sfxBoss   = () => { tone(220,0.16,"square",0.5); tone(160,0.18,"sawtooth",0.4,0.04); };
+const sfxWin    = () => { [523,659,784,1047,1319].forEach((f,i)=>tone(f,0.16,"triangle",0.45,i*0.12)); };
+const sfxLose   = () => { [392,330,262,196].forEach((f,i)=>tone(f,0.22,"triangle",0.4,i*0.14)); };
+
+const MUSIC = {
+  humble:[330,392,440,392,330,294,262,294],
+  park:  [392,440,494,523,494,440,392,330],
+  road:  [294,330,392,330,294,247,220,247],
+  castle:[196,233,196,165,147,165,196,233]
+};
+let musicTimer=0, musicStep=0, musicTheme="humble";
+function updateMusic(dt){
+  if (muted || !actx) return;
+  musicTimer += dt;
+  const stepDur = 0.21;
+  while (musicTimer >= stepDur){
+    musicTimer -= stepDur;
+    const seq = MUSIC[musicTheme] || MUSIC.humble;
+    const f = seq[musicStep % seq.length];
+    if (f) tone(f, 0.16, "triangle", 0.22);
+    if (musicStep % 2 === 0) tone((f||220)/2, 0.18, "square", 0.10);
+    musicStep++;
+  }
+}
+
+/* ---------------------- 5/6. NIVELES (BUILDER) ------------------------- */
+const THEMES = {
+  humble:{ sky:["#7ec8e3","#cdeedd"], ground:"#6b4a2b", top:"#3fa34d", block:"#b5651d", blockHi:"#d98a3a", deco:"cloud" },
+  park:  { sky:["#8fd0e8","#d6f2c8"], ground:"#5a7a35", top:"#6fbf4d", block:"#8a6a3a", blockHi:"#b08a4a", deco:"cloud" },
+  road:  { sky:["#5566aa","#b0a8d0"], ground:"#5a5a6e", top:"#8a8aa0", block:"#6a6a82", blockHi:"#9a9ab2", deco:"hill" },
+  castle:{ sky:["#1b1226","#3a2a4a"], ground:"#3a3550", top:"#56506e", block:"#4a4460", blockHi:"#6a6488", deco:"castle" }
+};
+
+function makeGrid(w,h,fill){ const g=[]; for(let r=0;r<h;r++){ g.push(new Array(w).fill(fill)); } return g; }
+
+function buildLevel(cfg){
+  const W = cfg.w, H = 14;
+  const t = makeGrid(W,H,0);
+  for (let c=0;c<W;c++){
+    const inGap = (cfg.gaps||[]).some(g => c>=g.x && c<g.x+g.w);
+    if (!inGap){ t[12][c]=1; t[13][c]=1; }
+  }
+  (cfg.platforms||[]).forEach(p=>{ for(let i=0;i<p.w;i++) t[p.y][p.x+i]=2; });
+  (cfg.steps||[]).forEach(s=>{ for(let r=s.y;r<12;r++) for(let i=0;i<s.w;i++) t[r][s.x+i]=2; });
+  return { W, H, t };
+}
+
+// Definiciones de los 10 niveles. r = fila solida sobre la que se para (12 = suelo).
+const LEVELS = [
+  // 1 - Barrio humilde (intro suave)
+  { theme:"humble", w:46, startX:2, goalX:43,
+    gaps:[{x:15,w:2},{x:29,w:2}],
+    platforms:[{x:9,y:9,w:3},{x:20,y:8,w:3},{x:33,y:9,w:3}],
+    enemies:[{c:12,r:12,type:"mouse"},{c:25,r:12,type:"mouse"}],
+    coins:[[9,8],[10,8],[20,7],[21,7],[33,8],[34,8],[16,11],[30,11]],
+    hearts:[] },
+  // 2 - Mas saltos
+  { theme:"humble", w:52, startX:2, goalX:49,
+    gaps:[{x:13,w:3},{x:27,w:3},{x:40,w:2}],
+    platforms:[{x:8,y:9,w:2},{x:18,y:8,w:3},{x:31,y:9,w:3},{x:43,y:8,w:3}],
+    enemies:[{c:10,r:12,type:"mouse"},{c:23,r:12,type:"mouse"},{c:36,r:12,type:"mouse"}],
+    coins:[[18,7],[19,7],[20,7],[31,8],[32,8],[43,7],[44,7],[6,11],[24,11]],
+    hearts:[[36,7]] },
+  // 3 - Escalones
+  { theme:"humble", w:54, startX:2, goalX:51,
+    gaps:[{x:16,w:3},{x:33,w:3}],
+    platforms:[{x:11,y:9,w:2},{x:24,y:8,w:2},{x:24,y:5,w:2},{x:40,y:9,w:3}],
+    steps:[{x:45,y:10,w:1},{x:46,y:9,w:1},{x:47,y:8,w:1}],
+    enemies:[{c:8,r:12,type:"mouse"},{c:28,r:12,type:"mouse"},{c:38,r:12,type:"mouse"}],
+    coins:[[24,7],[24,4],[25,4],[11,8],[20,11],[42,8],[47,7]],
+    hearts:[] },
+  // 4 - Ultimo del barrio
+  { theme:"humble", w:58, startX:2, goalX:55,
+    gaps:[{x:14,w:3},{x:26,w:3},{x:38,w:3},{x:48,w:2}],
+    platforms:[{x:9,y:8,w:3},{x:21,y:9,w:2},{x:32,y:8,w:3},{x:43,y:9,w:3}],
+    enemies:[{c:11,r:12,type:"mouse"},{c:24,r:12,type:"mouse"},{c:35,r:12,type:"mouse"},{c:46,r:12,type:"mouse"}],
+    coins:[[9,7],[10,7],[11,7],[32,7],[33,7],[43,8],[44,8],[18,11],[30,11]],
+    hearts:[[21,8]] },
+  // 5 - Parque: Nikky se une (doble salto disponible)
+  { theme:"park", w:60, startX:2, goalX:57,
+    gaps:[{x:14,w:3},{x:24,w:4},{x:35,w:4},{x:47,w:3}],
+    platforms:[{x:10,y:8,w:2},{x:19,y:6,w:2},{x:29,y:7,w:2},{x:40,y:6,w:2},{x:51,y:8,w:2}],
+    enemies:[{c:8,r:12,type:"mouse"},{c:30,r:12,type:"mouse"},{c:44,r:12,type:"mouse"}],
+    coins:[[19,5],[20,5],[40,5],[41,5],[29,6],[10,7],[51,7],[6,11]],
+    hearts:[[29,5]] },
+  // 6 - Camino: mas alto
+  { theme:"road", w:62, startX:2, goalX:59,
+    gaps:[{x:13,w:3},{x:23,w:4},{x:34,w:4},{x:45,w:4}],
+    platforms:[{x:9,y:8,w:2},{x:18,y:6,w:2},{x:28,y:5,w:2},{x:39,y:6,w:2},{x:50,y:7,w:2}],
+    enemies:[{c:7,r:12,type:"mouse"},{c:31,r:12,type:"mouse"},{c:42,r:12,type:"mouse"},{c:54,r:12,type:"mouse"}],
+    coins:[[18,5],[28,4],[29,4],[39,5],[50,6],[10,7],[5,11]],
+    hearts:[[28,3]] },
+  // 7 - Puentes
+  { theme:"road", w:66, startX:2, goalX:63,
+    gaps:[{x:12,w:4},{x:22,w:4},{x:33,w:5},{x:46,w:4},{x:56,w:3}],
+    platforms:[{x:8,y:7,w:2},{x:17,y:5,w:2},{x:27,y:6,w:2},{x:38,y:5,w:3},{x:51,y:7,w:2}],
+    enemies:[{c:6,r:12,type:"mouse"},{c:28,r:12,type:"mouse"},{c:43,r:12,type:"mouse"},{c:60,r:12,type:"mouse"}],
+    coins:[[17,4],[27,5],[38,4],[39,4],[40,4],[51,6],[8,6]],
+    hearts:[[38,3]] },
+  // 8 - Subida al castillo
+  { theme:"road", w:68, startX:2, goalX:65,
+    gaps:[{x:15,w:4},{x:26,w:5},{x:38,w:5},{x:50,w:4},{x:59,w:3}],
+    platforms:[{x:10,y:8,w:2},{x:21,y:5,w:2},{x:32,y:4,w:2},{x:44,y:5,w:2},{x:55,y:6,w:2}],
+    enemies:[{c:8,r:12,type:"mouse"},{c:33,r:12,type:"broom"},{c:48,r:12,type:"mouse"},{c:62,r:12,type:"broom"}],
+    coins:[[21,4],[32,3],[33,3],[44,4],[55,5],[10,7]],
+    hearts:[[32,2]] },
+  // 9 - Murallas (ultimo antes del jefe)
+  { theme:"road", w:70, startX:2, goalX:67,
+    gaps:[{x:13,w:4},{x:24,w:5},{x:36,w:5},{x:48,w:5},{x:60,w:4}],
+    platforms:[{x:9,y:7,w:2},{x:19,y:5,w:2},{x:30,y:4,w:2},{x:42,y:4,w:2},{x:54,y:5,w:2}],
+    enemies:[{c:7,r:12,type:"broom"},{c:33,r:12,type:"broom"},{c:46,r:12,type:"mouse"},{c:58,r:12,type:"broom"},{c:64,r:12,type:"mouse"}],
+    coins:[[19,4],[30,3],[42,3],[54,4],[9,6],[5,11]],
+    hearts:[[42,2]] },
+  // 10 - Castillo de Vale: arena de jefe
+  { theme:"castle", w:20, startX:2, boss:true,
+    gaps:[],
+    platforms:[{x:4,y:9,w:3},{x:13,y:9,w:3},{x:8,y:6,w:4}],
+    enemies:[], coins:[], hearts:[] }
+];
+
+/* ---------------------- 7. ESTADO DEL JUEGO ---------------------------- */
+const G = {
+  state:"TITLE",        // TITLE, STORY, PLAYING, BOSS, CLEAR, GAMEOVER, WIN
+  level:0,
+  map:null, theme:"humble",
+  player:null,
+  enemies:[], coins:[], hearts:[], projectiles:[],
+  goal:null, boss:null,
+  camX:0,
+  treats:0, lives:3, maxLives:3,
+  hasDouble:false,
+  scene:null,
+  clearT:0, nextLevel:0,
+  paused:false,
+  flashT:0,
+  t:0
+};
+
+function saveProgress(levelIdx){
+  try { localStorage.setItem("omi_save", JSON.stringify({ level:levelIdx, treats:G.treats })); } catch(e){}
+}
+function loadProgress(){
+  try { return JSON.parse(localStorage.getItem("omi_save")); } catch(e){ return null; }
+}
+
+/* ---------------------- 5b. ENTIDADES / FISICA ------------------------- */
+function newPlayer(x,y){
+  return { x, y, w:12, h:14, vx:0, vy:0, face:1, onGround:false, jumps:0,
+           prevY:y, inv:0, walkT:0, frame:"idle" };
+}
+function spawnLevel(i){
+  const cfg = LEVELS[i];
+  G.map = buildLevel(cfg);
+  G.theme = cfg.theme;
+  musicTheme = cfg.theme;
+  G.player = newPlayer(cfg.startX*TILE, 11*TILE - 14);
+  G.player.startX = cfg.startX*TILE; G.player.startY = 11*TILE - 14;
+  G.enemies = []; G.coins = []; G.hearts = []; G.projectiles = []; G.boss = null; G.goal = null;
+  (cfg.enemies||[]).forEach(e=>{
+    const h = e.type==="broom"?16:9, w = e.type==="broom"?12:14;
+    G.enemies.push({ x:e.c*TILE, y:e.r*TILE - h, w, h, vx:(e.type==="broom"?0.6:0.7)*(e.c%2?1:-1),
+                     vy:0, type:e.type, dead:false, hopT:0 });
+  });
+  (cfg.coins||[]).forEach(c=> G.coins.push({ x:c[0]*TILE+2, y:c[1]*TILE+4, w:12, h:8, got:false, bob:Math.random()*6 }));
+  (cfg.hearts||[]).forEach(c=> G.hearts.push({ x:c[0]*TILE+3, y:c[1]*TILE+4, w:9, h:9, got:false }));
+  if (cfg.goalX != null) G.goal = { x:cfg.goalX*TILE, y:10*TILE, w:16, h:32 };
+  if (cfg.boss){
+    G.boss = { x:15*TILE, y:11*TILE-16, w:12, h:16, vx:-0.9, vy:0, hp:3, maxHp:3,
+               face:-1, inv:0, jumpT:90, throwT:140, dead:false, hurtFlash:0 };
+  }
+  G.camX = 0;
+}
+
+function startLevel(i){
+  G.level = i;
+  spawnLevel(i);
+  G.lives = G.maxLives;
+  G.state = LEVELS[i].boss ? "BOSS" : "PLAYING";
+  saveProgress(i);
+}
+
+function solid(c,r){
+  if (r < 0 || r >= G.map.H) return false;
+  if (c < 0 || c >= G.map.W) return false;
+  return G.map.t[r][c] > 0;
+}
+function resolveX(e){
+  if (e.vx > 0){
+    const cR = Math.floor((e.x+e.w-1)/TILE);
+    const r0 = Math.floor(e.y/TILE), r1 = Math.floor((e.y+e.h-1)/TILE);
+    for (let r=r0;r<=r1;r++) if (solid(cR,r)){ e.x = cR*TILE - e.w; e.vx = 0; e.hitWall = true; break; }
+  } else if (e.vx < 0){
+    const cL = Math.floor(e.x/TILE);
+    const r0 = Math.floor(e.y/TILE), r1 = Math.floor((e.y+e.h-1)/TILE);
+    for (let r=r0;r<=r1;r++) if (solid(cL,r)){ e.x = (cL+1)*TILE; e.vx = 0; e.hitWall = true; break; }
+  }
+}
+function resolveY(e){
+  e.onGround = false;
+  if (e.vy > 0){
+    const rB = Math.floor((e.y+e.h)/TILE);
+    const c0 = Math.floor(e.x/TILE), c1 = Math.floor((e.x+e.w-1)/TILE);
+    for (let c=c0;c<=c1;c++) if (solid(c,rB)){ e.y = rB*TILE - e.h; e.vy = 0; e.onGround = true; break; }
+  } else if (e.vy < 0){
+    const rT = Math.floor(e.y/TILE);
+    const c0 = Math.floor(e.x/TILE), c1 = Math.floor((e.x+e.w-1)/TILE);
+    for (let c=c0;c<=c1;c++) if (solid(c,rT)){ e.y = (rT+1)*TILE; e.vy = 0; break; }
+  }
+}
+const overlap = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+
+/* ---------------------- 8. HISTORIA / DIALOGOS ------------------------- */
+const SCENES = {
+  intro:[
+    { who:"omi",  text:"Mi hermana Vale se mudo a un castillo enorme..." },
+    { who:"omi",  text:"Desde entonces no responde mis cartas. La extrano." },
+    { who:"omi",  text:"Soy humilde, pero tengo corazon. Voy a buscarla!" },
+    { who:"narr", text:"Ayuda a Omi a cruzar el barrio hacia el castillo." }
+  ],
+  nikky:[
+    { who:"nikky", text:"Guau! Tu eres Omi? Soy Nikky, su hermanastra!" },
+    { who:"nikky", text:"Me adoptaron de cachorra. Vale tambien es mi hermana." },
+    { who:"nikky", text:"Dejame ayudarte! Te enseno el DOBLE SALTO." },
+    { who:"narr",  text:"+1 pollito!  Pulsa saltar otra vez en el aire." }
+  ],
+  castle:[
+    { who:"omi",  text:"El castillo de Vale... por fin llegue." },
+    { who:"vale", text:"Omi? No debiste venir hasta aqui, hermano." },
+    { who:"vale", text:"Si tanto quieres hablar... tendras que alcanzarme!" }
+  ],
+  ending:[
+    { who:"vale",  text:"...De verdad cruzaste todo esto por mi?" },
+    { who:"omi",   text:"Eres mi hermana. Jamas dejaria de buscarte." },
+    { who:"nikky", text:"Somos una familia! Gorditos, delgados y peludos." },
+    { who:"narr",  text:"FIN - Gracias por jugar.  Enter para volver al titulo." }
+  ]
+};
+function startScene(lines, after){ G.scene = { lines, idx:0, after }; G.state = "STORY"; }
+function portraitFor(who){ return who==="omi"?OMI_IDLE : who==="vale"?VALE_SP : who==="nikky"?NIK_SP : null; }
+function speakerName(who){ return who==="omi"?"OMI" : who==="vale"?"VALE" : who==="nikky"?"NIKKY" : ""; }
+
+/* ---------------------- FLUJO DE NIVELES ------------------------------- */
+function unlockNikky(){
+  G.hasDouble = true;
+  G.maxLives = 4;
+  G.lives = Math.min(G.maxLives, G.lives + 1);
+  sfxPower();
+}
+function onGoalReached(){
+  const i = G.level;
+  sfxCoin();
+  if (i === 3){            // termino nivel 4 -> aparece Nikky antes del 5
+    startScene(SCENES.nikky, () => { unlockNikky(); startLevel(4); });
+  } else if (i === 8){     // termino nivel 9 -> entrada al castillo, nivel 10 (jefe)
+    startScene(SCENES.castle, () => { startLevel(9); });
+  } else if (i < 9){
+    G.state = "CLEAR"; G.clearT = 110; G.nextLevel = i + 1;
+  }
+}
+function onBossDefeated(){
+  sfxWin();
+  startScene(SCENES.ending, () => { G.state = "WIN"; });
+}
+function hurtPlayer(fell){
+  const p = G.player;
+  if (!fell && p.inv > 0) return;
+  G.lives--;
+  G.flashT = 12;
+  if (fell) sfxLose(); else sfxHurt();
+  if (G.lives <= 0){
+    G.state = "GAMEOVER";
+    return;
+  }
+  // reaparece y breve invulnerabilidad
+  p.x = p.startX; p.y = p.startY; p.vx = 0; p.vy = 0; p.inv = 100;
+}
+
+/* ---------------------- ACTUALIZACION POR ESTADO ----------------------- */
+function updatePlayer(){
+  const p = G.player;
+  let ax = 0;
+  if (keys.left)  ax -= RUN_ACCEL;
+  if (keys.right) ax += RUN_ACCEL;
+  p.vx += ax;
+  if (ax === 0){
+    if (p.vx > 0) p.vx = Math.max(0, p.vx - FRICTION);
+    else if (p.vx < 0) p.vx = Math.min(0, p.vx + FRICTION);
+  }
+  p.vx = clamp(p.vx, -MAX_RUN, MAX_RUN);
+  if (p.vx > 0.1) p.face = 1; else if (p.vx < -0.1) p.face = -1;
+
+  if (justPressed.jump){
+    justPressed.jump = false;
+    if (p.onGround){ p.vy = -JUMP_V; p.jumps = 1; sfxJump(); }
+    else if (G.hasDouble && p.jumps < 2){ p.vy = -DOUBLE_JUMP_V; p.jumps = 2; sfxDouble(); }
+  }
+
+  p.prevY = p.y;
+  p.x += p.vx;
+  p.x = clamp(p.x, 0, G.map.W*TILE - p.w);
+  resolveX(p);
+
+  p.vy = Math.min(MAX_FALL, p.vy + GRAVITY);
+  p.y += p.vy;
+  resolveY(p);
+  if (p.onGround) p.jumps = 0;
+
+  // animacion
+  if (!p.onGround) p.frame = "jump";
+  else if (Math.abs(p.vx) > 0.3){ p.walkT++; p.frame = (Math.floor(p.walkT/7) % 2) ? "walk" : "idle"; }
+  else p.frame = "idle";
+
+  if (p.inv > 0) p.inv--;
+  if (p.y > VIEW_H + 48) hurtPlayer(true);
+}
+
+function updateEnemies(){
+  const p = G.player;
+  for (const e of G.enemies){
+    if (e.dead) continue;
+    if (e.type === "broom"){
+      e.hopT--;
+      if (e.onGround && e.hopT <= 0){ e.vy = -4.2; e.hopT = 60; }
+    }
+    e.hitWall = false;
+    e.x += e.vx; resolveX(e);
+    e.vy = Math.min(MAX_FALL, e.vy + GRAVITY);
+    e.y += e.vy; resolveY(e);
+    // girar al chocar pared
+    if (e.hitWall) e.vx = -e.vx || (e.type==="broom"?0.6:0.7);
+    // girar al borde (no caerse de plataformas)
+    if (e.onGround && Math.abs(e.vx) > 0.01){
+      const aheadC = Math.floor((e.vx>0 ? e.x+e.w+1 : e.x-1)/TILE);
+      const belowR = Math.floor((e.y+e.h+1)/TILE);
+      if (!solid(aheadC, belowR)) e.vx = -e.vx;
+    }
+    // colision con jugador
+    if (overlap(p, e)){
+      const stomping = p.vy > 0 && (p.prevY + p.h) <= e.y + 6;
+      if (stomping){ e.dead = true; p.vy = -JUMP_V*0.7; p.jumps = 1; sfxStomp(); }
+      else hurtPlayer(false);
+    }
+  }
+}
+
+function updatePickups(){
+  const p = G.player;
+  for (const c of G.coins){
+    if (c.got) continue;
+    c.bob += 0.15;
+    if (overlap(p, c)){ c.got = true; G.treats++; sfxCoin(); }
+  }
+  for (const h of G.hearts){
+    if (h.got) continue;
+    if (overlap(p, h)){ h.got = true; G.lives = Math.min(G.maxLives, G.lives+1); sfxPower(); }
+  }
+  if (G.goal && overlap(p, G.goal)) onGoalReached();
+}
+
+function updateBoss(){
+  const p = G.player, b = G.boss;
+  if (!b || b.dead) return;
+  // movimiento horizontal en arena
+  b.hitWall = false;
+  b.x += b.vx; resolveX(b);
+  if (b.hitWall || b.x < TILE || b.x > (G.map.W-2)*TILE) b.vx = -b.vx;
+  b.face = b.vx < 0 ? -1 : 1;
+  // saltos periodicos
+  b.jumpT--;
+  if (b.onGround && b.jumpT <= 0){ b.vy = -6.2; b.jumpT = 120 + Math.floor(Math.random()*60); }
+  b.vy = Math.min(MAX_FALL, b.vy + GRAVITY);
+  b.y += b.vy; resolveY(b);
+  // lanza ovillos hacia Omi
+  b.throwT--;
+  if (b.throwT <= 0){
+    b.throwT = 110;
+    const dir = p.x < b.x ? -1 : 1;
+    G.projectiles.push({ x:b.x+4, y:b.y+4, w:8, h:8, vx:dir*2.0, vy:-1.2, t:0 });
+    sfxBoss();
+  }
+  if (b.inv > 0) b.inv--;
+  if (b.hurtFlash > 0) b.hurtFlash--;
+  // colision jugador vs jefe
+  if (overlap(p, b)){
+    const stomping = p.vy > 0 && (p.prevY + p.h) <= b.y + 7;
+    if (stomping && b.inv === 0){
+      b.hp--; b.inv = 70; b.hurtFlash = 30; p.vy = -JUMP_V*0.85; p.jumps = 1; sfxStomp();
+      if (b.hp <= 0){ b.dead = true; onBossDefeated(); return; }
+    } else if (!stomping){
+      hurtPlayer(false);
+    }
+  }
+  // proyectiles
+  for (const pr of G.projectiles){
+    pr.t++;
+    pr.vy = Math.min(6, pr.vy + 0.18);
+    pr.x += pr.vx; pr.y += pr.vy;
+    if (overlap(p, pr)){ pr.dead = true; hurtPlayer(false); }
+    if (pr.y > VIEW_H+20 || pr.x < -20 || pr.x > G.map.W*TILE+20) pr.dead = true;
+  }
+  G.projectiles = G.projectiles.filter(pr => !pr.dead);
+}
+
+function update(dt){
+  G.t++;
+  if (G.flashT > 0) G.flashT--;
+
+  // pausa / silencio (en cualquier estado de juego)
+  if (justPressed.pause){ justPressed.pause = false; if (G.state==="PLAYING"||G.state==="BOSS") G.paused = !G.paused; }
+  if (justPressed.mute){ justPressed.mute = false; muted = !muted; }
+
+  switch (G.state){
+    case "TITLE":
+      if (justPressed.enter){ justPressed.enter = false;
+        const sv = loadProgress();
+        if (sv && keys.right){ /* no usado */ }
+        startScene(SCENES.intro, () => startLevel(0));
+      }
+      // C para continuar
+      if (keys.continue){}
+      break;
+    case "STORY":
+      if (justPressed.enter || justPressed.jump){
+        justPressed.enter = false; justPressed.jump = false;
+        G.scene.idx++;
+        if (G.scene.idx >= G.scene.lines.length){ const after = G.scene.after; G.scene = null; after(); }
+        else sfxCoin();
+      }
+      break;
+    case "PLAYING":
+      if (G.paused) break;
+      updatePlayer(); updateEnemies(); updatePickups();
+      G.camX = clamp(G.player.x + G.player.w/2 - VIEW_W/2, 0, Math.max(0, G.map.W*TILE - VIEW_W));
+      break;
+    case "BOSS":
+      if (G.paused) break;
+      updatePlayer(); updateBoss(); updatePickups();
+      G.camX = clamp(G.player.x + G.player.w/2 - VIEW_W/2, 0, Math.max(0, G.map.W*TILE - VIEW_W));
+      break;
+    case "CLEAR":
+      G.clearT--;
+      if (G.clearT <= 0 || justPressed.enter){ justPressed.enter = false; startLevel(G.nextLevel); }
+      break;
+    case "GAMEOVER":
+      if (justPressed.enter){ justPressed.enter = false; startLevel(G.level); }
+      break;
+    case "WIN":
+      if (justPressed.enter){ justPressed.enter = false; resetToTitle(); }
+      break;
+  }
+}
+function resetToTitle(){
+  G.state = "TITLE"; G.level = 0; G.treats = 0; G.lives = 3; G.maxLives = 3; G.hasDouble = false;
+  musicTheme = "humble";
+}
+
+/* ---------------------- 9/10. RENDER ----------------------------------- */
+function text(str, x, y, size, color, align){
+  ctx.fillStyle = color || "#fff";
+  ctx.font = "bold " + (size||8) + "px 'Courier New', monospace";
+  ctx.textAlign = align || "left";
+  ctx.textBaseline = "top";
+  ctx.fillText(str, x, y);
+  ctx.textAlign = "left";
+}
+function textShadow(str, x, y, size, color, align){
+  text(str, x+1, y+1, size, "rgba(0,0,0,0.6)", align);
+  text(str, x, y, size, color, align);
+}
+
+function drawBackground(){
+  const th = THEMES[G.theme];
+  const g = ctx.createLinearGradient(0,0,0,VIEW_H);
+  g.addColorStop(0, th.sky[0]); g.addColorStop(1, th.sky[1]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+
+  if (th.deco === "cloud"){
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    const off = (G.camX*0.35) % 220;
+    for (let i=-1;i<3;i++){
+      const bx = i*220 - off + 20;
+      cloud(bx, 28); cloud(bx+120, 56);
+    }
+  } else if (th.deco === "hill"){
+    const off = (G.camX*0.4) % 180;
+    ctx.fillStyle = "rgba(70,90,150,0.55)";
+    for (let i=-1;i<4;i++){ hill(i*180 - off + 40, 150, 70); }
+    ctx.fillStyle = "rgba(50,65,120,0.6)";
+    for (let i=-1;i<4;i++){ hill(i*180 - off - 50, 168, 50); }
+  } else if (th.deco === "castle"){
+    const off = (G.camX*0.3) % 96;
+    ctx.fillStyle = "rgba(30,22,46,0.7)";
+    for (let i=-1;i<5;i++){ const px = i*96 - off; ctx.fillRect(px+24, 24, 24, VIEW_H-48); }
+    // antorchas parpadeantes
+    for (let i=-1;i<5;i++){
+      const px = i*96 - off + 36;
+      const fl = 3 + Math.sin((G.t*0.3)+i)*2;
+      ctx.fillStyle = "#ffae3a"; ctx.fillRect(px, 60, 4, fl+4);
+      ctx.fillStyle = "rgba(255,160,40,0.4)"; ctx.fillRect(px-2, 58, 8, 4);
+    }
+  }
+}
+function cloud(x,y){ ctx.fillRect(x,y+4,28,8); ctx.fillRect(x+6,y,16,8); ctx.fillRect(x+14,y+2,14,7); }
+function hill(x,baseY,h){
+  ctx.beginPath(); ctx.moveTo(x,baseY); ctx.lineTo(x+h,baseY-h); ctx.lineTo(x+h*2,baseY); ctx.closePath(); ctx.fill();
+}
+
+function drawTile(c, r){
+  const t = G.map.t[r][c];
+  if (!t) return;
+  const th = THEMES[G.theme];
+  const sx = c*TILE - G.camX, sy = r*TILE;
+  if (t === 1){ // suelo
+    ctx.fillStyle = th.ground; ctx.fillRect(sx, sy, TILE, TILE);
+    if (r === 0 || G.map.t[r-1][c] === 0){ ctx.fillStyle = th.top; ctx.fillRect(sx, sy, TILE, 4); }
+    ctx.fillStyle = "rgba(0,0,0,0.12)"; ctx.fillRect(sx, sy+TILE-2, TILE, 2);
+  } else { // bloque/plataforma
+    ctx.fillStyle = th.block; ctx.fillRect(sx, sy, TILE, TILE);
+    ctx.fillStyle = th.blockHi; ctx.fillRect(sx, sy, TILE, 2); ctx.fillRect(sx, sy, 2, TILE);
+    ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.fillRect(sx, sy+TILE-2, TILE, 2); ctx.fillRect(sx+TILE-2, sy, 2, TILE);
+  }
+}
+function drawTiles(){
+  const c0 = Math.max(0, Math.floor(G.camX/TILE));
+  const c1 = Math.min(G.map.W-1, c0 + Math.ceil(VIEW_W/TILE) + 1);
+  for (let c=c0;c<=c1;c++) for (let r=0;r<G.map.H;r++) drawTile(c,r);
+}
+
+function drawWorld(){
+  drawBackground();
+  drawTiles();
+  // meta
+  if (G.goal){
+    drawSprite(DOOR, G.goal.x - G.camX, G.goal.y);
+    const wob = Math.sin(G.t*0.15)*1.5;
+    text("META", G.goal.x - G.camX - 4 + wob, G.goal.y - 12, 8, "#fff7c0");
+  }
+  // coleccionables
+  for (const c of G.coins){ if (c.got) continue; const by = Math.sin(c.bob)*1.5; drawSprite(FISH, c.x, c.y+by); }
+  for (const h of G.hearts){ if (h.got) continue; const by = Math.sin(G.t*0.1)*1.5; drawSprite(CHICK, h.x, h.y+by); }
+  // enemigos
+  for (const e of G.enemies){
+    if (e.dead) continue;
+    const s = e.type==="broom"?BROOM:MOUSE;
+    drawSprite(s, e.x - G.camX, e.y, e.vx>0);
+  }
+  // jefe
+  if (G.boss && !G.boss.dead){
+    const b = G.boss;
+    if (!(b.hurtFlash>0 && Math.floor(G.t/4)%2)){
+      drawSprite(VALE_SP, b.x - G.camX - 2, b.y, b.face>0);
+    }
+  }
+  // proyectiles
+  for (const pr of G.projectiles) drawSprite(YARN, pr.x - G.camX, pr.y);
+  // jugador (parpadea si invulnerable)
+  const p = G.player;
+  if (!(p.inv>0 && Math.floor(G.t/4)%2)){
+    const sp = p.frame==="walk"?OMI_WALK:OMI_IDLE;
+    drawSprite(sp, p.x - G.camX - 2, p.y - 2, p.face<0);
+  }
+  drawHUD();
+}
+
+function drawHUD(){
+  // barra superior
+  ctx.fillStyle = "rgba(12,10,20,0.55)"; ctx.fillRect(0,0,VIEW_W,14);
+  // vidas = pollitos
+  for (let i=0;i<G.maxLives;i++){
+    if (i < G.lives) drawSprite(CHICK, 4 + i*11, 2);
+    else { ctx.fillStyle="rgba(255,255,255,0.16)"; ctx.fillRect(4+i*11, 3, 9, 8); }
+  }
+  // peces
+  drawSprite(FISH, 70, 3);
+  textShadow("x" + G.treats, 84, 3, 8, "#ffe08a");
+  // nivel
+  textShadow("NIVEL " + (G.level+1) + "/10", VIEW_W-6, 3, 8, "#cbb8ff", "right");
+  // indicador Nikky
+  if (G.hasDouble){
+    ctx.drawImage(NIK_SP.canvas, 0,0,16,16, 120, 1, 12, 12);
+    textShadow("2x", 134, 3, 7, "#ffd34d");
+  }
+  // barra de vida del jefe
+  if (G.state === "BOSS" && G.boss && !G.boss.dead){
+    const bw = 80, bx = (VIEW_W-bw)/2, by = 18;
+    ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(bx-2, by-2, bw+4, 10);
+    ctx.fillStyle = "#3a1020"; ctx.fillRect(bx, by, bw, 6);
+    ctx.fillStyle = "#e84a8a"; ctx.fillRect(bx, by, bw * (G.boss.hp/G.boss.maxHp), 6);
+    textShadow("VALE", VIEW_W/2, by-10, 8, "#ffd0e0", "center");
+  }
+  if (G.paused){
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+    textShadow("PAUSA", VIEW_W/2, VIEW_H/2-10, 16, "#fff", "center");
+    textShadow("P para continuar", VIEW_W/2, VIEW_H/2+10, 8, "#cbb8ff", "center");
+  }
+  // flash de dano
+  if (G.flashT > 0){ ctx.fillStyle = "rgba(220,40,60," + (G.flashT/30) + ")"; ctx.fillRect(0,0,VIEW_W,VIEW_H); }
+}
+
+function drawTitle(){
+  const g = ctx.createLinearGradient(0,0,0,VIEW_H);
+  g.addColorStop(0,"#2a1f4a"); g.addColorStop(1,"#120c22");
+  ctx.fillStyle = g; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  // estrellas
+  ctx.fillStyle = "rgba(255,255,255,0.5)";
+  for (let i=0;i<30;i++){ const sx=(i*53)%VIEW_W, sy=(i*29)%120; if ((Math.floor(G.t/20)+i)%3) ctx.fillRect(sx,sy,1,1); }
+  // titulo
+  textShadow("O M I", VIEW_W/2, 36, 28, "#ffd34d", "center");
+  textShadow("La aventura de los gatos", VIEW_W/2, 72, 8, "#cbb8ff", "center");
+  // personajes
+  const bob = Math.sin(G.t*0.08)*3;
+  ctx.drawImage(OMI_IDLE.canvas, 0,0,16,16, 60, 110+bob, 40, 40);
+  ctx.drawImage(NIK_SP.canvas, 0,0,16,16, 112, 116-bob, 32, 32);
+  ctx.drawImage(VALE_SP.canvas, 0,0,16,16, 162, 108-bob, 40, 40);
+  textShadow("Omi", 80, 152, 7, "#9aa0ff", "center");
+  textShadow("Nikky", 128, 150, 7, "#ffb87a", "center");
+  textShadow("Vale", 182, 150, 7, "#cfd4e6", "center");
+  // arranque
+  if (Math.floor(G.t/30)%2) textShadow("Pulsa ENTER para empezar", VIEW_W/2, 178, 8, "#fff", "center");
+  textShadow("Flechas/AD mover  ·  Espacio saltar", VIEW_W/2, 200, 7, "#8a82b0", "center");
+}
+
+function drawStory(){
+  drawBackground();
+  drawTiles && (G.map ? drawTiles() : null);
+  // capa oscura
+  ctx.fillStyle = "rgba(8,6,16,0.45)"; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  const line = G.scene.lines[G.scene.idx];
+  // caja de dialogo
+  const bx=8, by=150, bw=VIEW_W-16, bh=58;
+  ctx.fillStyle = "rgba(16,12,28,0.95)"; ctx.fillRect(bx,by,bw,bh);
+  ctx.strokeStyle = "#6a5aa0"; ctx.lineWidth = 1; ctx.strokeRect(bx+0.5,by+0.5,bw-1,bh-1);
+  // retrato
+  const port = portraitFor(line.who);
+  if (port){
+    ctx.fillStyle = "#0c0a16"; ctx.fillRect(bx+6, by+6, 40, 40);
+    ctx.drawImage(port.canvas, 0,0,16,16, bx+10, by+10, 32, 32);
+    textShadow(speakerName(line.who), bx+26, by+48, 7, "#ffd34d", "center");
+  }
+  // texto (con salto de linea simple)
+  const tx = port ? bx+56 : bx+12;
+  wrapText(line.text, tx, by+12, bw - (tx-bx) - 10, 11, 9, "#fff");
+  if (Math.floor(G.t/20)%2) textShadow("Enter >", bx+bw-44, by+bh-12, 7, "#cbb8ff");
+}
+function wrapText(str, x, y, maxW, lineH, size, color){
+  ctx.font = "bold " + size + "px 'Courier New', monospace";
+  const words = str.split(" ");
+  let line = "", yy = y;
+  for (const w of words){
+    const test = line ? line+" "+w : w;
+    if (ctx.measureText(test).width > maxW && line){ textShadow(line, x, yy, size, color); line = w; yy += lineH; }
+    else line = test;
+  }
+  if (line) textShadow(line, x, yy, size, color);
+}
+
+function drawClear(){
+  drawWorld();
+  ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  textShadow("NIVEL " + (G.level+1) + " COMPLETADO!", VIEW_W/2, VIEW_H/2-16, 12, "#9aff9a", "center");
+  textShadow("Peces: x" + G.treats, VIEW_W/2, VIEW_H/2+4, 8, "#ffe08a", "center");
+  textShadow("Siguiente...", VIEW_W/2, VIEW_H/2+22, 8, "#cbb8ff", "center");
+}
+function drawGameOver(){
+  ctx.fillStyle = "#160a12"; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  textShadow("GAME OVER", VIEW_W/2, 70, 22, "#e84a5a", "center");
+  ctx.drawImage(OMI_IDLE.canvas, 0,0,16,16, VIEW_W/2-20, 105, 40, 40);
+  textShadow("Omi necesita un respiro...", VIEW_W/2, 152, 8, "#cbb8ff", "center");
+  if (Math.floor(G.t/30)%2) textShadow("ENTER para reintentar el nivel " + (G.level+1), VIEW_W/2, 178, 8, "#fff", "center");
+}
+function drawWin(){
+  const g = ctx.createLinearGradient(0,0,0,VIEW_H);
+  g.addColorStop(0,"#3a1f4a"); g.addColorStop(1,"#120c22");
+  ctx.fillStyle = g; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  ctx.fillStyle = "rgba(255,255,255,0.5)";
+  for (let i=0;i<40;i++){ const sx=(i*47+G.t)%VIEW_W, sy=(i*31)%VIEW_H; if ((Math.floor(G.t/15)+i)%2) ctx.fillRect(sx,sy,1,1); }
+  textShadow("FELICIDADES!", VIEW_W/2, 36, 20, "#ffd34d", "center");
+  const bob = Math.sin(G.t*0.08)*3;
+  ctx.drawImage(OMI_IDLE.canvas, 0,0,16,16, 64, 96+bob, 40, 40);
+  ctx.drawImage(NIK_SP.canvas, 0,0,16,16, 112, 100-bob, 36, 36);
+  ctx.drawImage(VALE_SP.canvas, 0,0,16,16, 158, 96+bob, 40, 40);
+  textShadow("Omi reunio a su familia.", VIEW_W/2, 150, 8, "#fff", "center");
+  textShadow("Peces recogidos: x" + G.treats, VIEW_W/2, 168, 8, "#ffe08a", "center");
+  if (Math.floor(G.t/30)%2) textShadow("ENTER para volver al titulo", VIEW_W/2, 194, 8, "#cbb8ff", "center");
+}
+
+function render(){
+  switch (G.state){
+    case "TITLE": drawTitle(); break;
+    case "STORY": drawStory(); break;
+    case "PLAYING": case "BOSS": drawWorld(); break;
+    case "CLEAR": drawClear(); break;
+    case "GAMEOVER": drawGameOver(); break;
+    case "WIN": drawWin(); break;
+  }
+  if (muted){ textShadow("MUTE", VIEW_W-4, VIEW_H-12, 7, "#e88aa0", "right"); }
+}
+
+/* ---------------------- 11. BUCLE PRINCIPAL ---------------------------- */
+let last = 0, acc = 0; const STEP = 1/60;
+function loop(ts){
+  if (!last) last = ts;
+  let dt = (ts - last) / 1000; last = ts;
+  if (dt > 0.1) dt = 0.1;
+  acc += dt;
+  let steps = 0;
+  while (acc >= STEP && steps < 5){ update(STEP); acc -= STEP; steps++; }
+  // limpiar flancos no consumidos
+  for (const k in justPressed) justPressed[k] = false;
+  updateMusic(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
